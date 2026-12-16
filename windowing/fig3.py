@@ -116,7 +116,7 @@ def build():
             ax_abs.plot([a_val, b_val], [a_level, b_level], color=COLOR_LINK, lw=.8, zorder=1)
 
             ax_abs.scatter(
-                a_seeds, [yval + step for step in seed_offsets],
+                a_seeds, [yval + step for step in reversed(seed_offsets)],
                 marker='o', s=8, facecolors='white', edgecolors=SEED_A,
                 linewidths=0.65, zorder=2,
             )
@@ -218,13 +218,15 @@ def build():
                 label='Strategy B: [0.07, 29.93] s',
             ),
         ]
-        ax_abs.legend(
+        legend = ax_abs.legend(
             handles=legend_handles,
-            loc='lower right',
-            bbox_to_anchor=(0.99, 0.03),
+            loc='center right',
+            bbox_to_anchor=(0.99, -72),
+            bbox_transform=ax_abs.get_yaxis_transform(),
             frameon=False,
             fontsize=8,
             labelcolor=TEXT_INK,
+            handlelength=1,
             handletextpad=0.35,
             labelspacing=0.35,
             borderpad=0.1,
@@ -235,6 +237,13 @@ def build():
         ax_dif.set_xticks([-0.6, -0.4, -0.2, 0.0, 0.2])
         ax_dif.xaxis.set_major_formatter(minus_tick_formatter(1))
         ax_dif.set_xlabel('Paired difference, B − A (s)', fontsize=8.0, color=TEXT_INK, labelpad=4.5)
+
+        fig.canvas.draw()
+        legend_area = legend.get_window_extent(fig.canvas.get_renderer()).padded(8 * fig.dpi / 72)
+        for collection in ax_abs.collections:
+            centers = collection.get_offset_transform().transform(collection.get_offsets())
+            if any(legend_area.contains(*point) for point in centers):
+                raise ValueError('Legend too close to a plotted point')
 
         export_figure(
             fig,
