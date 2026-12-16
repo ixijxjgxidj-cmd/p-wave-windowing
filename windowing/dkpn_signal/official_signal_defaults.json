@@ -1,0 +1,13 @@
+{
+  "fp_stabilization": 4,
+  "t_long": 4,
+  "freqmin": 0.5,
+  "corner": 1,
+  "perc_taper": 0.1,
+  "mode": "rms",
+  "clip": -999,
+  "log": true,
+  "normalize": false,
+  "polarization_win_len": 1,
+  "use_amax_only": false
+}

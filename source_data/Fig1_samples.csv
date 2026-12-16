@@ -1,0 +1,14 @@
+dataset,stage,events,stations,records,windows,pairs
+CRLBD,training,8350,91,95921,,
+CRLBD,validation,696,82,8306,,
+CRLBD,held_out,696,77,7979,,
+CRLBD,restricted,696,77,7979,7979,
+CRLBD,expanded,696,77,7979,7979,
+CEED,fixed,19108,1098,71280,141842,
+PNSN,fixed,4672,716,71508,71508,
+BR,continuous,1293,13,5897,,
+BR,fixed,1293,13,5848,11640,
+BR,draw,963,13,2000,,
+BR,recropped,961,13,1986,37715,
+CEED,overlap,19073,1097,70562,,70562
+BR,overlap,1292,13,5792,,5792

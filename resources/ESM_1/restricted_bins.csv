@@ -1,0 +1,37 @@
+subset,first_sample,last_sample,records
+Training,300,499,7994
+Training,500,699,7994
+Training,700,899,7994
+Training,900,1099,7994
+Training,1100,1299,7994
+Training,1300,1499,7993
+Training,1500,1699,7993
+Training,1700,1899,7993
+Training,1900,2099,7993
+Training,2100,2299,7993
+Training,2300,2499,7993
+Training,2500,2699,7993
+Validation,300,499,697
+Validation,500,699,708
+Validation,700,899,690
+Validation,900,1099,709
+Validation,1100,1299,666
+Validation,1300,1499,685
+Validation,1500,1699,689
+Validation,1700,1899,710
+Validation,1900,2099,706
+Validation,2100,2299,710
+Validation,2300,2499,644
+Validation,2500,2699,692
+Held out,300,499,661
+Held out,500,699,649
+Held out,700,899,667
+Held out,900,1099,648
+Held out,1100,1299,691
+Held out,1300,1499,672
+Held out,1500,1699,668
+Held out,1700,1899,647
+Held out,1900,2099,651
+Held out,2100,2299,647
+Held out,2300,2499,713
+Held out,2500,2699,665

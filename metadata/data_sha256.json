@@ -1,0 +1,15 @@
+{
+  "detail/BR_dense_windows.parquet": "63dac71e28659d32b75fb5ae3a5824a8394bc5fc031960a21615d3e7e8399650",
+  "detail/BR_fixed_eligibility.parquet": "13e126369bedf16fdfd4e51b201227aa58e40c58b2ea8d2f3e02358d9da16c32",
+  "detail/BR_pairs.parquet": "f9f58e556b5866e1ee0caf5c4a95abe8585335ddfe7d5acb8636ef03d2648595",
+  "detail/BR_records.parquet": "ed37877ccbbc8011200394f4ebbacc9a8637b1d83b62c33a39dbd19a66a437a9",
+  "detail/BR_windows.parquet": "01d92d171f14a274cd5a54bcdea5067c242361a6019a77d347cdf924354a8d6a",
+  "detail/CEED_pairs.parquet": "47a49eb9e20f34ca1d6876cc8955f4bfd2c2fd4293a05a18849acc161095047f",
+  "detail/CEED_records.parquet": "2e7cd19b93a1796a4e078d09e8124bcaeb11a516177d4e182b1a1ec1a7a28cb4",
+  "detail/CEED_windows.parquet": "a595c7e02306ade74daba5d22c6bcea81eeeb56389bc3de9f3362b22bb071b31",
+  "detail/CRLBD_records.parquet": "968be264080d6a60bb8cc4e9f2884f250178c434152e138a2552683346d01d8e",
+  "detail/CRLBD_windows_A.parquet": "57b125c9e2f2c381a03629ddc08b4c8208d6f6a2d67767230f15a27ce849e72b",
+  "detail/CRLBD_windows_B.parquet": "bf58a5369989a6e069ba8106839b85b381a9880ea038fcec7229764a764c89c1",
+  "detail/PNSN_records.parquet": "5c0f8d52608ed489c71fb3eff6ecb745e0e2bcd64139ad9420e5d81fdaab5147",
+  "detail/PNSN_windows.parquet": "33997a2d641f870bfdaa7c23c651e00421bc0f09695a7944f8ceb89127dd9937"
+}

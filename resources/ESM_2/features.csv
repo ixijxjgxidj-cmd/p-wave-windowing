@@ -1,0 +1,47 @@
+channel_1based,family,component,formula_before_pooling
+1,time,all,t
+2,time squared,all,t^2
+3,log amplitude,Z,A_Z
+4,log amplitude,N,A_N
+5,log amplitude,E,A_E
+6,energy,Z,E_Z(5)
+7,energy,N,E_N(5)
+8,energy,E,E_E(5)
+9,energy,Z,E_Z(21)
+10,energy,N,E_N(21)
+11,energy,E,E_E(21)
+12,energy,Z,E_Z(101)
+13,energy,N,E_N(101)
+14,energy,E,E_E(101)
+15,power change,Z,D_Z(10)
+16,power change,N,D_N(10)
+17,power change,E,D_E(10)
+18,power change,Z,D_Z(50)
+19,power change,N,D_N(50)
+20,power change,E,D_E(50)
+21,power change,Z,D_Z(200)
+22,power change,N,D_N(200)
+23,power change,E,D_E(200)
+24,trailing ratio,Z,"R_Z(10,100)"
+25,trailing ratio,N,"R_N(10,100)"
+26,trailing ratio,E,"R_E(10,100)"
+27,trailing ratio,Z,"R_Z(50,200)"
+28,trailing ratio,N,"R_N(50,200)"
+29,trailing ratio,E,"R_E(50,200)"
+30,amplitude interaction,Z,E_Z(5) * A_Z
+31,amplitude interaction,N,E_N(5) * A_N
+32,amplitude interaction,E,E_E(5) * A_E
+33,amplitude interaction,Z,E_Z(21) * A_Z
+34,amplitude interaction,N,E_N(21) * A_N
+35,amplitude interaction,E,E_E(21) * A_E
+36,amplitude interaction,Z,E_Z(101) * A_Z
+37,amplitude interaction,N,E_N(101) * A_N
+38,amplitude interaction,E,E_E(101) * A_E
+39,time interaction,Z,E_Z(21) * t
+40,time interaction,N,E_N(21) * t
+41,time interaction,E,E_E(21) * t
+42,characteristic function,Z,S(F_Z)
+43,characteristic function,N,S(F_N)
+44,characteristic function,E,S(F_E)
+45,incidence,ZNE,I
+46,log modulus,ZNE,S(M)

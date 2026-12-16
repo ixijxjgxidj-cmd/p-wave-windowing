@@ -1,0 +1,45 @@
+{
+  "channel": "00.EHZ",
+  "crlbd_record_start_utc": "2020-09-07T06:21:22.270000Z",
+  "event": "crlbd2020pfoj",
+  "expanded_cz_a_preds_s": [
+    28.03,
+    5.11,
+    28.03
+  ],
+  "expanded_cz_b_preds_s": [
+    28.15,
+    28.03,
+    28.15
+  ],
+  "expanded_window_s": [
+    39.17,
+    69.17
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "mseed_sha256": "4846a1963e76371b09feeb53f8f7afe1a4e7b5244785cc54b548c4b3009aa150",
+  "npts": 5001,
+  "p_rel_s": 67.06,
+  "p_utc": "2020-09-07T06:22:29.330000Z",
+  "provider": "Corinth Rift Laboratory Team and Epos-France (2013), RESIF.CL",
+  "restricted_cz_b_preds_s": [
+    13.15,
+    13.15,
+    13.27
+  ],
+  "restricted_cz_preds_s": [
+    13.27,
+    13.27,
+    13.27
+  ],
+  "restricted_window_s": [
+    54.03,
+    84.03
+  ],
+  "sampling_rate_hz": 100.0,
+  "slice_end_s": 85.0,
+  "slice_start_s": 35.0,
+  "source": "https://doi.org/10.15778/RESIF.CL",
+  "station": "CL.PYRG",
+  "transformation": "Demeaned vertical counts, 35–85 s excerpt. The plot normalizes by absolute peak."
+}

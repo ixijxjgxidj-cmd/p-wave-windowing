@@ -1,0 +1,3 @@
+-r requirements-models.txt
+seisbench==0.12.3
+seisLM @ git+https://github.com/liutianlin0121/seisLM.git@ada44eee00c04883406758ab2debe78cb4f7e987

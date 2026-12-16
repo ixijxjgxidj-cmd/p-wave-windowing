@@ -1,0 +1,5 @@
+input,records,planned_windows,numerical_windows,eligible_windows,primary_windows
+No numerical window,6058,30290,0,0,0
+ACCELERATION,4642,23210,23195,4604,4604
+VELOCITY,67570,337850,335987,66904,66904
+VOLTAGE,378,1890,1890,375,0
