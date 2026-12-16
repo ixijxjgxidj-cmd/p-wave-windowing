@@ -1,5 +1,7 @@
 # 评估窗位置如何影响 P 波拾取训练策略的排名
 
+**合并版图件。** 请用本目录的代码重绘定稿图 3–5。完整复算时，从 `p-wave-windowing-reproduction.zip` 取出 `esin-window-data.zip` 和 `esin-tcn-heads.zip`，放在本目录的同级。数据、模型参数和统计方法均未变化。
+
 本仓库对应 2026 年 12 月 16 日合稿的 ESIN v4 论文 *How evaluation window placement affects the ranking of training strategies for P-wave picking*。正文表 1–3、图 1–5 和四份在线补充材料均按这版整理。
 
 ## 第一次运行

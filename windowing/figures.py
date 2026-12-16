@@ -200,7 +200,7 @@ def export_figure(figure, number, **groups):
         elif extension == 'svg':
             settings['metadata'] = {'Date': None}
         elif extension == 'png':
-            settings['dpi'] = 170
+            settings['dpi'] = groups.get('png_dpi', 180)
         elif extension == 'tiff':
             settings.update(dpi=600, pil_kwargs={'compression': 'tiff_lzw'})
         figure.savefig(ART / f'Fig{number}.{extension}', **settings)
@@ -213,5 +213,8 @@ def render(destination, formats=('pdf', 'png')):
     global ART, FORMATS
     ART, FORMATS = Path(destination), formats
     ART.mkdir(parents=True, exist_ok=True)
-    for module in (fig1, fig2, fig3, fig4, fig5):
+    for module in (fig1, fig2, fig3):
         module.build()
+    with mpl.rc_context():
+        fig4.position()
+        fig5.consistency()

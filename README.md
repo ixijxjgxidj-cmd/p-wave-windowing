@@ -1,5 +1,7 @@
 # How evaluation window placement affects the ranking of training strategies for P-wave picking
 
+**Merged artwork edition.** This source tree supersedes the code in `p-wave-windowing-reproduction.zip` for Figures 3–5. For a full replay, take `esin-window-data.zip` and `esin-tcn-heads.zip` from that bundle and place them beside this directory. The data, model parameters and statistics are unchanged.
+
 [中文使用说明](README_ZH.md) · [Models and waveform inputs](MODELS.md) · [Provenance and reuse](PROVENANCE.md)
 
 This repository accompanies the ESIN v4 manuscript and its four online resources, assembled on 16 December 2026. It compares two training strategies for locating one reference P arrival in a 30 s seismic window. Strategy A restricts training arrivals to the middle 24 s. Strategy B expands the range toward both edges. All paired differences use **B − A**. Negative differences favor B.
