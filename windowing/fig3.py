@@ -11,6 +11,8 @@ COLOR_A = '#222222'
 COLOR_B = '#1E5680'
 COLOR_LINK = '#8C8C8C'
 COLOR_DIVIDER = '#D8D8D8'
+SEED_A = '#A7A7A7'
+SEED_B = '#A5BBCC'
 
 
 def build():
@@ -49,8 +51,8 @@ def build():
         'axes.spines.bottom': True,
         'axes.grid': False,
         'axes.labelsize': 8.0,
-        'xtick.labelsize': 7.5,
-        'ytick.labelsize': 7.5,
+        'xtick.labelsize': 8.0,
+        'ytick.labelsize': 8.0,
         'xtick.color': TEXT_INK,
         'ytick.color': TEXT_INK,
         'xtick.direction': 'out',
@@ -115,13 +117,13 @@ def build():
 
             ax_abs.scatter(
                 a_seeds, [yval + step for step in seed_offsets],
-                marker='o', s=8, facecolors='white', edgecolors=COLOR_A,
-                linewidths=0.65, alpha=0.40, zorder=2,
+                marker='o', s=8, facecolors='white', edgecolors=SEED_A,
+                linewidths=0.65, zorder=2,
             )
             ax_abs.scatter(
                 b_seeds, [yval - step for step in seed_offsets],
-                marker='s', s=8, facecolors=COLOR_B, edgecolors=COLOR_B,
-                linewidths=0.4, alpha=0.40, zorder=2,
+                marker='s', s=8, facecolors=SEED_B, edgecolors=SEED_B,
+                linewidths=0.4, zorder=2,
             )
 
             ax_abs.scatter(
@@ -142,12 +144,12 @@ def build():
             col = COLOR_B if favors_b else COLOR_A
 
             ax_dif.scatter(
-                d_seeds, [yval - step for step in seed_offsets],
+                d_seeds, [yval - step + 3 for step in seed_offsets],
                 marker='o', s=8,
-                facecolors=COLOR_B if favors_b else 'white',
-                edgecolors=col,
+                facecolors=SEED_B if favors_b else 'white',
+                edgecolors=SEED_B if favors_b else SEED_A,
                 linewidths=0.65 if not favors_b else 0.4,
-                alpha=0.40, zorder=2,
+                zorder=2,
             )
 
             ax_dif.errorbar(
@@ -168,7 +170,7 @@ def build():
 
         ax_abs.set_ylim(-plot_height / 2, plot_height / 2)
         ax_abs.set_yticks([level for _, _, level in order])
-        ax_abs.set_yticklabels([inp for _, inp, _ in order], fontsize=7.5, color=TEXT_INK)
+        ax_abs.set_yticklabels([inp for _, inp, _ in order], fontsize=8, color=TEXT_INK)
 
         for axis in (ax_abs, ax_dif):
             axis.grid(False)
@@ -183,7 +185,7 @@ def build():
             axis.spines['bottom'].set_color(TEXT_INK)
             axis.tick_params(
                 axis='both', which='major', direction='out',
-                length=3.0, width=0.6, colors=TEXT_INK, labelsize=7.5,
+                length=3.0, width=0.6, colors=TEXT_INK, labelsize=8,
             )
 
         ax_dif.tick_params(axis='y', labelleft=False)
@@ -192,11 +194,11 @@ def build():
         group_transform = ax_abs.get_yaxis_transform() + group_offset
         ax_abs.text(
             0.0, 52, 'Expanded', transform=group_transform,
-            ha='right', va='center', fontsize=7.5, fontweight='normal', color=TEXT_INK, clip_on=False,
+            ha='right', va='center', fontsize=8, fontweight='normal', color=TEXT_INK, clip_on=False,
         )
         ax_abs.text(
             0.0, -52, 'Restricted', transform=group_transform,
-            ha='right', va='center', fontsize=7.5, fontweight='normal', color=TEXT_INK, clip_on=False,
+            ha='right', va='center', fontsize=8, fontweight='normal', color=TEXT_INK, clip_on=False,
         )
 
         ax_abs.set_xlim(0.0, 1.44)
@@ -221,7 +223,7 @@ def build():
             loc='lower right',
             bbox_to_anchor=(0.99, 0.03),
             frameon=False,
-            fontsize=7.2,
+            fontsize=8,
             labelcolor=TEXT_INK,
             handletextpad=0.35,
             labelspacing=0.35,
@@ -238,7 +240,7 @@ def build():
             fig,
             3,
             expected_width_mm=fig_w_in * 25.4,
-            min_font_pt=7.2,
+            min_font_pt=8,
             png_dpi=300,
             row_groups=[['a_abs', 'b_diff']],
         )
