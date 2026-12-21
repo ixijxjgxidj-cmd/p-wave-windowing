@@ -1,0 +1,67 @@
+{
+  "CRLBD": {
+    "seed": 2026121701,
+    "draws": 10000,
+    "generator": "PCG64",
+    "dtype": "C-order little-endian int64; saved as uint8",
+    "event": {
+      "shape": [
+        10000,
+        696
+      ],
+      "hash": "9d2f96ddadd224730326ca533148dc186d490688dc059009360eaf72902871bb",
+      "saved_sha256": "1a6bf39ec72c436d2a6fc4c326ac7567c09242e7a795952bf676b0a8d2651762",
+      "ids_sha256": "1a0f9e33cb46a0c29f9576b41a98bf2a840dd3d7917063182c326c4fde6c8bc0"
+    },
+    "station": {
+      "shape": [
+        10000,
+        77
+      ],
+      "hash": "4fae21d02ea49b716c47e3698b0ff3a26d66b0d5479ea9ad066264c4dcba5a95",
+      "saved_sha256": "277ba91f6e4313b8af93dc8d51226d013e9e94e1d5de9883cd3f4d507bcc1234",
+      "ids_sha256": "cc5bf9490423443854a6275464ff9c61f4038cd37301db4a74bbef333a4a2d46"
+    },
+    "sha256": "80cf0697f7e142ae09f4fe3b79a70b816e96f23a238d492669c640b50adcca4f"
+  },
+  "BR": {
+    "seed": 2026121702,
+    "draws": 10000,
+    "generator": "PCG64",
+    "dtype": "C-order little-endian int64; saved as uint8",
+    "event": {
+      "shape": [
+        10000,
+        1293
+      ],
+      "hash": "93399f008f712a4887bdabdea814b6b08a646dc31a8f09edee547688dcba420c",
+      "saved_sha256": "93205c2e0981756c8e06fb6dc328a032c2cc80c3ac6d9c06f1932aa667c1e333",
+      "ids_sha256": "7fec50525a21a2ce095458f181e0add9b8b1ddb9029140f6e124c478fbecef05"
+    },
+    "station": {
+      "shape": [
+        10000,
+        13
+      ],
+      "hash": "22bd4b2c79406b1bb9f15e9d3da0988a7145e692f5acc2dc81b4590e39b9f570",
+      "saved_sha256": "2d1b7ffe6665825b2279f301b6460bad3a0c8a98b1fe0500f48bf9aa4d9e2d0d",
+      "ids_sha256": "e13c6cb9c3b9162395ef4d82403ee99e041a9831af3c0a722b4158f4a3157595"
+    },
+    "sha256": "6d6f05ab6b3638f532f58bce285cddc17e4dc4ca00163717efc9cd54ff61fed6",
+    "sites": [
+      "BR.ARAG",
+      "BR.CZSB",
+      "BR.GUAJ",
+      "BR.IPMB",
+      "BR.ITTB",
+      "BR.JANB",
+      "BR.MAL2",
+      "BR.PDRB",
+      "BR.PRPB",
+      "BR.SALV",
+      "BR.SDBA",
+      "BR.SMTB",
+      "BR.SNDB"
+    ]
+  }
+}

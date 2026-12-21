@@ -2,7 +2,7 @@
 
 ## Manuscript snapshot
 
-This distribution accompanies *How evaluation window placement affects the ranking of training strategies for P-wave picking*. The scientific scope follows the 16 December 2026 ESIN v4 assembled manuscript, the updated artwork and Online Resources 1–4. [Source digests](metadata/source_sha256.json) identify the English manuscript, the four original supplements, the artwork and selected inputs used for this package. `SHA256SUMS.txt` covers the distributed files, excluding itself. The companion archives have their own manifests.
+This distribution accompanies *How evaluation window placement affects the ranking of training strategies for P-wave picking*. The scientific scope follows the 22 December 2026 integrated ESIN revision (5 main tables, 6 main figures, and Online Resources 1–5 with 22 supplementary tables and 4 supplementary figures). See `Online_Resources/` for full provenance tables. [Source digests](metadata/source_sha256.json) identify the English manuscript, the four original supplements, the artwork and selected inputs used for this package. `SHA256SUMS.txt` covers the distributed files, excluding itself. The companion archives have their own manifests.
 
 The portable code preserves the scientific routines for feature extraction and the TCN architecture. It adapts input handling, training, resampling and plotting to run without the original job scheduler, audit utilities or project directories. The historical configuration and comparison results remain in the four resource directories. [Historical software evidence](resources/ESM_2/software.csv) is partial. [Figure dependencies](resources/ESM_2/figure_environment.csv) describe the original figure build. [Local validation versions](environment-tested.txt) document the environment used for this distribution.
 
@@ -29,4 +29,4 @@ Local checks included 16 real BR windows with 256 archived TCN and PhaseNet samp
 
 The [DKPN signal-processing subset](windowing/dkpn_signal) preserves the [upstream MIT notice](windowing/dkpn_signal/LICENSE.md) from [INGV/DKPN](https://github.com/INGV/DKPN/tree/cbced5a58282ff6ad2703f9c9f41f8728e334bd0). The implementation uses the matrix interface with local standard-deviation scaling. SeisLM and PhaseNet files must be obtained separately under their providers' terms. Cite the data services, contributing networks, software and pretrained models used in your analysis.
 
-This review copy grants no additional reuse rights. Existing third-party rights and notices remain in force.
+Original software is released under the MIT License (`LICENSE`). Author-derived evaluation tables, integer-indexed replay inputs, and archived readout checkpoints are released under CC BY 4.0 (`DATA_LICENSE.md`). Existing third-party rights and notices remain in force.

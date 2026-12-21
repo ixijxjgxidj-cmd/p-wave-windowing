@@ -1,0 +1,37 @@
+{
+  "title": "How evaluation window placement affects the ranking of training strategies for P-wave picking — Analysis and Reproducibility Software (v1.0.0)",
+  "description": "<p>Complete analysis code, Online Resources 1–5 full-precision tables and guides, offline revision replay suite (15 automated checks), and core figure/table reproduction utilities for the study comparing restricted and expanded training-window placement in P-wave arrival-time picking across Greece (CRLBD), California (CEED), the Pacific Northwest (PNSN), and Brazil (BR). Original source code is licensed under MIT; author-derived tables and replay arrays are licensed under CC BY 4.0.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Cheng, Wenhao",
+      "affiliation": "Jiangxi University of Water Resources and Electric Power"
+    }
+  ],
+  "keywords": [
+    "P-wave picking",
+    "deep learning",
+    "seismic waveforms",
+    "window placement",
+    "cross-regional transfer",
+    "cross-window consistency",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ixijxjgxidj-cmd/p-wave-windowing/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25502197",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+dataset,network,code,input,stations,records
+CRLBD,1Y,HH,velocity,10,6404
+CRLBD,CL,EH,velocity,5,18960
+CRLBD,CL,HH,velocity,13,40502
+CRLBD,CL,HN,acceleration,1,4
+CRLBD,HA,HH,velocity,24,27399
+CRLBD,HA,HN,acceleration,7,2294
+CRLBD,HC,HH,velocity,1,1
+CRLBD,HI,HN,acceleration,8,2858
+CRLBD,HL,EH,velocity,2,899
+CRLBD,HL,HH,velocity,18,24321
+CRLBD,HL,HN,acceleration,6,8828
+CRLBD,HP,EH,velocity,2,960
+CRLBD,HP,HH,velocity,19,87553
+CRLBD,HP,HN,acceleration,1,9
+CRLBD,HT,HH,velocity,14,3581
+CEED,AZ,BH,micro m/s,8,203
+CEED,AZ,HH,micro m/s,8,3143
+CEED,AZ,HN,micro m/s^2,6,8
+CEED,BC,HH,micro m/s,22,363
+CEED,BC,HN,micro m/s^2,6,8
+CEED,BG,CN,micro m/s^2,5,121
+CEED,BG,DP,micro m/s,31,6918
+CEED,BK,BH,micro m/s,13,15
+CEED,BK,CN,micro m/s^2,3,38
+CEED,BK,DP,micro m/s,2,39
+CEED,BK,EP,micro m/s,6,265
+CEED,BK,HH,micro m/s,171,9691
+CEED,BK,HN,micro m/s^2,29,255
+CEED,BP,DP,micro m/s,10,848
+CEED,CE,HN,micro m/s^2,92,1779
+CEED,CI,BH,micro m/s,233,1676
+CEED,CI,EH,micro m/s,1,1
+CEED,CI,HH,micro m/s,319,27657
+CEED,CI,HN,micro m/s^2,100,603
+CEED,GM,HH,micro m/s,7,1632
+CEED,GM,HN,micro m/s^2,14,445
+CEED,LB,HH,micro m/s,1,9
+CEED,NC,DP,micro m/s,1,274
+CEED,NC,EH,micro m/s,47,1978
+CEED,NC,EP,micro m/s,3,347
+CEED,NC,HH,micro m/s,78,5629
+CEED,NC,HN,micro m/s^2,105,1081
+CEED,NN,HH,micro m/s,19,327
+CEED,NN,HN,micro m/s^2,18,109
+CEED,NP,HH,micro m/s,2,8
+CEED,NP,HN,micro m/s^2,123,2824
+CEED,PB,EH,micro m/s,23,3085
+CEED,PG,EH,micro m/s,4,175
+CEED,RE,HN,micro m/s^2,3,43
+CEED,SB,HH,micro m/s,3,34
+CEED,SB,HN,micro m/s^2,5,397
+CEED,UO,HH,micro m/s,5,8
+CEED,UO,HN,micro m/s^2,1,3
+CEED,US,BH,micro m/s,1,1
+CEED,UW,HH,micro m/s,1,1
+CEED,UW,HN,micro m/s^2,2,3
+CEED,WR,HH,micro m/s,2,14
+CEED,WR,HN,micro m/s^2,15,86
+PNSN,2M,DH1,velocity,1,1
+PNSN,2M,DH2,velocity,1,1
+PNSN,2M,DHZ,velocity,3,31
+PNSN,BK,HHZ,velocity,6,179
+PNSN,CC,BHE,velocity,6,6
+PNSN,CC,BHN,velocity,18,35
+PNSN,CC,BHZ,velocity,64,31176
+PNSN,CC,HHZ,velocity,10,727
+PNSN,CN,HHE,velocity,1,1
+PNSN,CN,HHZ,velocity,21,852
+PNSN,CN,HNZ,acceleration,4,11
+PNSN,IU,BHZ,velocity,1,1
+PNSN,IU,HHZ,velocity,1,9
+PNSN,IW,BHZ,velocity,2,16
+PNSN,LB,HHZ,velocity,1,1
+PNSN,NC,HHZ,velocity,5,58
+PNSN,NN,HHZ,velocity,1,1
+PNSN,NP,HNE,acceleration,1,1
+PNSN,NP,HNN,acceleration,1,3
+PNSN,NP,HNZ,acceleration,5,60
+PNSN,OO,HHN,velocity,1,1
+PNSN,OO,HHZ,velocity,2,6
+PNSN,PB,EH1,velocity,9,28
+PNSN,PB,EH2,velocity,4,5
+PNSN,PB,EHZ,velocity,34,3417
+PNSN,UO,ENZ,acceleration,4,8
+PNSN,UO,HHZ,velocity,80,2150
+PNSN,UO,HNZ,acceleration,60,245
+PNSN,US,BH1,velocity,1,1
+PNSN,US,BHZ,velocity,3,245
+PNSN,US,HHZ,velocity,1,13
+PNSN,UW,EHE,velocity,2,2
+PNSN,UW,EHN,velocity,1,3
+PNSN,UW,EHZ,velocity,3,1601
+PNSN,UW,ENE,acceleration,2,2
+PNSN,UW,ENN,acceleration,2,2
+PNSN,UW,ENZ,acceleration,65,765
+PNSN,UW,HHE,velocity,2,3
+PNSN,UW,HHN,velocity,10,10
+PNSN,UW,HHZ,velocity,182,26302
+PNSN,UW,HNE,acceleration,1,1
+PNSN,UW,HNN,acceleration,2,2
+PNSN,UW,HNZ,acceleration,182,3504
+PNSN,WW,HHZ,velocity,5,22
+BR,BR,HHZ HHN HHE,velocity,13,5897

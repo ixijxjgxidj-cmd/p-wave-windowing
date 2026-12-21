@@ -1,0 +1,81 @@
+regime,scope,arm,tau,metric,recomputed,E5_interaction_value,difference,same_estimand,explanation
+Static,all,A,0.3,detection_rate,0.08534835520527777,0.08534835520527709,6.800116025829084e-16,True,Same estimand
+Static,all,B,0.3,detection_rate,0.1343355292697914,0.13433552926979067,7.216449660063518e-16,True,Same estimand
+Static,all,A,0.3,success_500ms,0.04109495314058347,0.04109495314058346,1.3877787807814457e-17,True,Same estimand
+Static,all,B,0.3,success_500ms,0.057401404201481654,0.05740140420148154,1.1102230246251565e-16,True,Same estimand
+Static,all,A,0.3,conditional_hit_500ms,0.4814967206074786,0.4814967206074823,-3.6637359812630166e-15,True,Same estimand
+Static,all,B,0.3,conditional_hit_500ms,0.42729875345337814,0.4272987534533796,-1.4432899320127035e-15,True,Same estimand
+Static,all,A,0.3,conditional_MAE_s,2.5304882697860687,2.512871022972311,0.01761724681375787,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Static,all,B,0.3,conditional_MAE_s,3.7507307072463614,3.685250678092652,0.06548002915370921,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Static,all,A,0.3,conditional_MAE_pooled_s,2.5128710229722873,2.512871022972311,-2.353672812205332e-14,True,Same estimand
+Static,all,B,0.3,conditional_MAE_pooled_s,3.6852506780926335,3.685250678092652,-1.865174681370263e-14,True,Same estimand
+Static,leading,A,0.3,detection_rate,0.043735711019661616,0.04373571101966164,-2.0816681711721685e-17,True,Same estimand
+Static,leading,B,0.3,detection_rate,0.09855967078189298,0.09855967078189301,-2.7755575615628914e-17,True,Same estimand
+Static,leading,A,0.3,success_500ms,0.00472488949855205,0.004724889498552051,-8.673617379884035e-19,True,Same estimand
+Static,leading,B,0.3,success_500ms,0.035436671239140356,0.03543667123914038,-2.0816681711721685e-17,True,Same estimand
+Static,leading,A,0.3,conditional_hit_500ms,0.1080327583202649,0.10803275832026486,4.163336342344337e-17,True,Same estimand
+Static,leading,B,0.3,conditional_hit_500ms,0.35954534910693564,0.3595453491069357,-5.551115123125783e-17,True,Same estimand
+Static,leading,A,0.3,conditional_MAE_s,7.933528435078337,8.20380421066388,-0.27027577558554405,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Static,leading,B,0.3,conditional_MAE_s,7.581477307324395,7.4022873624062475,0.17918994491814733,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Static,leading,A,0.3,conditional_MAE_pooled_s,8.20380421066388,8.20380421066388,0.0,True,Same estimand
+Static,leading,B,0.3,conditional_MAE_pooled_s,7.402287362406247,7.4022873624062475,-8.881784197001252e-16,True,Same estimand
+Static,interior,A,0.3,detection_rate,0.09484300430742877,0.09484300430742813,6.38378239159465e-16,True,Same estimand
+Static,interior,B,0.3,detection_rate,0.135052231146586,0.13505223114658535,6.38378239159465e-16,True,Same estimand
+Static,interior,A,0.3,success_500ms,0.04833673995506944,0.04833673995506942,1.3877787807814457e-17,True,Same estimand
+Static,interior,B,0.3,success_500ms,0.05730478095133942,0.05730478095133934,7.632783294297951e-17,True,Same estimand
+Static,interior,A,0.3,conditional_hit_500ms,0.5096500296256786,0.5096500296256818,-3.219646771412954e-15,True,Same estimand
+Static,interior,B,0.3,conditional_hit_500ms,0.42431569226828014,0.4243156922682816,-1.4432899320127035e-15,True,Same estimand
+Static,interior,A,0.3,conditional_MAE_s,2.0778860066828533,2.0424601148318393,0.03542589185101397,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Static,interior,B,0.3,conditional_MAE_s,3.66279964990607,3.5920357223384327,0.07076392756763727,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Static,interior,A,0.3,conditional_MAE_pooled_s,2.042460114831825,2.0424601148318393,-1.4210854715202004e-14,True,Same estimand
+Static,interior,B,0.3,conditional_MAE_pooled_s,3.592035722338414,3.5920357223384327,-1.865174681370263e-14,True,Same estimand
+Static,trailing,A,0.3,detection_rate,0.04979248073823874,0.049792480738238734,6.938893903907228e-18,True,Same estimand
+Static,trailing,B,0.3,detection_rate,0.18410601143563576,0.1841060114356359,-1.3877787807814457e-16,True,Same estimand
+Static,trailing,A,0.3,success_500ms,0.012980992118683357,0.012980992118683355,1.734723475976807e-18,True,Same estimand
+Static,trailing,B,0.3,success_500ms,0.09294324127425661,0.09294324127425657,4.163336342344337e-17,True,Same estimand
+Static,trailing,A,0.3,conditional_hit_500ms,0.2607018555055532,0.2607018555055532,0.0,True,Same estimand
+Static,trailing,B,0.3,conditional_hit_500ms,0.5048354507791287,0.5048354507791282,5.551115123125783e-16,True,Same estimand
+Static,trailing,A,0.3,conditional_MAE_s,3.5864214908690193,3.5964201205967767,-0.009998629727757447,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Static,trailing,B,0.3,conditional_MAE_s,1.70646379552794,1.6934886392867636,0.0129751562411764,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Static,trailing,A,0.3,conditional_MAE_pooled_s,3.5964201205967763,3.5964201205967767,-4.440892098500626e-16,True,Same estimand
+Static,trailing,B,0.3,conditional_MAE_pooled_s,1.6934886392867647,1.6934886392867636,1.1102230246251565e-15,True,Same estimand
+Dynamic,all,A,0.3,detection_rate,0.08758358452867428,0.08758358452867347,8.049116928532385e-16,True,Same estimand
+Dynamic,all,B,0.3,detection_rate,0.09600580809010888,0.09600580809010817,7.077671781985373e-16,True,Same estimand
+Dynamic,all,A,0.3,success_500ms,0.044799428751478264,0.04479942875147825,1.3877787807814457e-17,True,Same estimand
+Dynamic,all,B,0.3,success_500ms,0.042665984226309045,0.04266598422630905,-6.938893903907228e-18,True,Same estimand
+Dynamic,all,A,0.3,conditional_hit_500ms,0.5115048555338727,0.5115048555338773,-4.551914400963142e-15,True,Same estimand
+Dynamic,all,B,0.3,conditional_hit_500ms,0.44441044844144967,0.44441044844145305,-3.3861802251067274e-15,True,Same estimand
+Dynamic,all,A,0.3,conditional_MAE_s,2.28026111535828,2.2965369510150357,-0.01627583565675561,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Dynamic,all,B,0.3,conditional_MAE_s,4.70945901200615,4.895676812761931,-0.18621780075578087,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Dynamic,all,A,0.3,conditional_MAE_pooled_s,2.2965369510150127,2.2965369510150357,-2.3092638912203256e-14,True,Same estimand
+Dynamic,all,B,0.3,conditional_MAE_pooled_s,4.89567681276189,4.895676812761931,-4.085620730620576e-14,True,Same estimand
+Dynamic,leading,A,0.3,detection_rate,0.042112482853223575,0.042112482853223596,-2.0816681711721685e-17,True,Same estimand
+Dynamic,leading,B,0.3,detection_rate,0.08050602042371587,0.08050602042371591,-4.163336342344337e-17,True,Same estimand
+Dynamic,leading,A,0.3,success_500ms,0.0054869684499314125,0.005486968449931413,-8.673617379884035e-19,True,Same estimand
+Dynamic,leading,B,0.3,success_500ms,0.028196921201036406,0.028196921201036427,-2.0816681711721685e-17,True,Same estimand
+Dynamic,leading,A,0.3,conditional_hit_500ms,0.13029315960912058,0.13029315960912052,5.551115123125783e-17,True,Same estimand
+Dynamic,leading,B,0.3,conditional_hit_500ms,0.3502461188943581,0.35024611889435814,-5.551115123125783e-17,True,Same estimand
+Dynamic,leading,A,0.3,conditional_MAE_s,9.120547079734537,9.142860116720957,-0.022313036986419732,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Dynamic,leading,B,0.3,conditional_MAE_s,10.734236877629824,12.008969276315788,-1.2747323986859644,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Dynamic,leading,A,0.3,conditional_MAE_pooled_s,9.142860116720959,9.142860116720957,1.7763568394002505e-15,True,Same estimand
+Dynamic,leading,B,0.3,conditional_MAE_pooled_s,12.008969276315796,12.008969276315788,7.105427357601002e-15,True,Same estimand
+Dynamic,interior,A,0.3,detection_rate,0.0979647597397023,0.09796475973970174,5.551115123125783e-16,True,Same estimand
+Dynamic,interior,B,0.3,detection_rate,0.09324017622548215,0.09324017622548171,4.440892098500626e-16,True,Same estimand
+Dynamic,interior,A,0.3,success_500ms,0.053511522063339596,0.05351152206333954,5.551115123125783e-17,True,Same estimand
+Dynamic,interior,B,0.3,success_500ms,0.04041810678508282,0.040418106785082814,6.938893903907228e-18,True,Same estimand
+Dynamic,interior,A,0.3,conditional_hit_500ms,0.5462323615708611,0.5462323615708635,-2.4424906541753444e-15,True,Same estimand
+Dynamic,interior,B,0.3,conditional_hit_500ms,0.4334838094614918,0.43348380946149373,-1.942890293094024e-15,True,Same estimand
+Dynamic,interior,A,0.3,conditional_MAE_s,1.7028052984637514,1.720946484056338,-0.018141185592586595,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Dynamic,interior,B,0.3,conditional_MAE_s,4.622696824946853,4.786820996730713,-0.1641241717838593,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Dynamic,interior,A,0.3,conditional_MAE_pooled_s,1.7209464840563282,1.720946484056338,-9.769962616701378e-15,True,Same estimand
+Dynamic,interior,B,0.3,conditional_MAE_pooled_s,4.786820996730689,4.786820996730713,-2.398081733190338e-14,True,Same estimand
+Dynamic,trailing,A,0.3,detection_rate,0.053158045786696674,0.05315804578669669,-1.3877787807814457e-17,True,Same estimand
+Dynamic,trailing,B,0.3,detection_rate,0.1466377464291234,0.14663774642912333,5.551115123125783e-17,True,Same estimand
+Dynamic,trailing,A,0.3,success_500ms,0.011744707154999229,0.011744707154999227,1.734723475976807e-18,True,Same estimand
+Dynamic,trailing,B,0.3,success_500ms,0.08496809943263355,0.0849680994326335,4.163336342344337e-17,True,Same estimand
+Dynamic,trailing,A,0.3,conditional_hit_500ms,0.2209394077827153,0.22093940778271523,8.326672684688674e-17,True,Same estimand
+Dynamic,trailing,B,0.3,conditional_hit_500ms,0.5794422070834432,0.5794422070834431,1.1102230246251565e-16,True,Same estimand
+Dynamic,trailing,A,0.3,conditional_MAE_s,3.7244495478449813,3.9755243867062586,-0.25107483886127735,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Dynamic,trailing,B,0.3,conditional_MAE_s,0.9994582342371249,1.0102712780684255,-0.010813043831300662,False,Strict mean of per-seed conditional MAEs differs from E5 pooled ratio
+Dynamic,trailing,A,0.3,conditional_MAE_pooled_s,3.97552438670626,3.9755243867062586,1.3322676295501878e-15,True,Same estimand
+Dynamic,trailing,B,0.3,conditional_MAE_pooled_s,1.010271278068425,1.0102712780684255,-4.440892098500626e-16,True,Same estimand

@@ -5,14 +5,18 @@ __pycache__/
 .env
 .DS_Store
 results/
+replay_results/
 build/
 esin-window-data/
 esin-tcn-heads/
 *.zip
-*.npz
+*.tar.gz
 *.npy
 *.pt
 *.safetensors
 *.parquet
 *.h5
 *.hdf5
+# Allow small integer-indexed offline replay inputs in Reproduction/inputs/
+*.npz
+!Reproduction/inputs/*.npz

@@ -1,0 +1,119 @@
+diagnostic_section,entity,panel,model,metric_name,value,comparison_value,delta_value,unit,note
+qc_and_eligibility,BR.ITTB_vs_other12_total,BR_pool,ALL,raw_records,218.0,5799.0,-5581.0,records,"BR.SGC2 had 227 raw records (0 PASS: 182 missing_channel, 45 gaps_or_overlaps)"
+qc_and_eligibility,BR.ITTB_vs_other12_pooled,BR_pool,ALL,record_qc_fail_rate,0.3853211009174312,0.006207966890843249,0.379113134026588,proportion,84/218 FAIL at BR.ITTB (all zero_variance_channel) vs 36/5799 across other 12
+qc_and_eligibility,BR.ITTB_vs_other12_total,BR_pool,ALL,fail_zero_variance_records,84.0,0.0,84.0,records,100% of zero_variance_channel failures across entire RSBR pool occur at BR.ITTB
+qc_and_eligibility,BR.ITTB_vs_other12_pooled,BR_fixed,ALL,elig_candidate_windows,268.0,11473.0,-11205.0,windows,268 candidate fixed windows at BR.ITTB vs 11473 across other 12
+qc_and_eligibility,BR.ITTB_vs_other12_pooled,BR_fixed,ALL,elig_excluded_windows,101.0,0.0,101.0,windows,All 101 ineligible fixed windows in BR_fixed_eligibility belong to BR.ITTB
+qc_and_eligibility,BR.ITTB_vs_other12_pooled,BR_fixed,ALL,elig_exclusion_rate,0.376865671641791,0.0,0.376865671641791,proportion,37.69% of BR.ITTB candidate windows excluded vs 0.00% across other 12
+qc_and_eligibility,BR.ITTB_vs_other12_total,BR_fixed,ALL,surviving_fixed_records,85.0,5763.0,-5678.0,records,85 surviving records at BR.ITTB out of 134 QC-PASS records (49 lost all windows)
+qc_and_eligibility,BR.ITTB_vs_other12_total,BR_fixed,ALL,surviving_fixed_windows,167.0,11473.0,-11306.0,windows,167 surviving windows at BR.ITTB (1.43% of 11640)
+qc_and_eligibility,BR.ITTB_vs_other12_total,BR_fixed,ALL,fixed_weight_share,0.01014246988724947,0.9898575301127506,-0.9797150602255011,weight_share,BR.ITTB carries 1.01% of full-sample BR fixed event-equal weight
+qc_and_eligibility,BR.ITTB_vs_other12_total,BR_dense,ALL,dense_incomplete_19_records,2.0,0.0,2.0,records,Both incomplete dense records (9 and 10 offsets instead of 19) belong to BR.ITTB
+qc_and_eligibility,BR.SGC2_fully_excluded,BR_pool,ALL,raw_records_all_failed,227.0,0.0,227.0,records,182 missing_channel + 45 gaps_or_overlaps; 0 surviving records in analysis panels
+segment_composition,BR.ITTB_vs_other12,BR_fixed,ALL,W_L,0.12352941176470592,0.10035987082233214,0.02316954094237378,weight_share,Within-station event-equal segment mass at BR.ITTB vs recomputed 12-station pool
+segment_composition,BR.ITTB_vs_other12,BR_fixed,ALL,W_I,0.7705882352941178,0.8018058459428429,-0.03121761064872508,weight_share,Within-station event-equal segment mass at BR.ITTB vs recomputed 12-station pool
+segment_composition,BR.ITTB_vs_other12,BR_fixed,ALL,W_T,0.10588235294117648,0.09783428323482504,0.00804806970635144,weight_share,Within-station event-equal segment mass at BR.ITTB vs recomputed 12-station pool
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,snr_z_db_median,0.19005089076436593,2.0535762830659134,-1.8635253923015476,dB,ITTB IQR=2.400 vs Other12 IQR=7.241
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,snr_z_db_mean,1.1648956189388535,3.7804269410713696,-2.615531322132516,dB,"n_ITTB=167, n_other12=11473"
+physical_diagnostics,BR.ITTB_retained_vs_ITTB_excluded101,BR_fixed,ALL,snr_z_db_median,0.19005089076436593,0.0,0.19005089076436593,dB,"ITTB excluded n_non_na=101/101, IQR=0.000"
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,snr_3c_db_median,0.19005392149002898,1.1677200784532706,-0.9776661569632417,dB,ITTB IQR=2.400 vs Other12 IQR=4.536
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,snr_3c_db_mean,1.1649101861907258,2.4536105710460485,-1.2887003848553227,dB,"n_ITTB=167, n_other12=11473"
+physical_diagnostics,BR.ITTB_retained_vs_ITTB_excluded101,BR_fixed,ALL,snr_3c_db_median,0.19005392149002898,2.1616728831668284,-1.9716189616767994,dB,"ITTB excluded n_non_na=101/101, IQR=5.227"
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,distance_deg_median,21.034317,20.92384,0.11047700000000304,deg,ITTB IQR=2.557 vs Other12 IQR=7.414
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,distance_deg_mean,21.36181708982036,20.231939424997822,1.129877664822537,deg,"n_ITTB=167, n_other12=11473"
+physical_diagnostics,BR.ITTB_retained_vs_ITTB_excluded101,BR_fixed,ALL,distance_deg_median,21.034317,20.902117,0.13220000000000098,deg,"ITTB excluded n_non_na=101/101, IQR=3.179"
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,distance_km_median,2338.9093376794044,2326.6248060076778,12.284531671726654,km,ITTB IQR=284.328 vs Other12 IQR=824.405
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,distance_km_mean,2375.3256844993207,2249.6890201040146,125.63666439530607,km,"n_ITTB=167, n_other12=11473"
+physical_diagnostics,BR.ITTB_retained_vs_ITTB_excluded101,BR_fixed,ALL,distance_km_median,2338.9093376794044,2324.2093415691347,14.699996110269694,km,"ITTB excluded n_non_na=101/101, IQR=353.457"
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,magnitude_median,4.66370776341095,4.573119293012909,0.09058847039804085,mag,ITTB IQR=0.635 vs Other12 IQR=0.544
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,magnitude_mean,4.776605010708979,4.627644850064742,0.14896016064423634,mag,"n_ITTB=167, n_other12=11473"
+physical_diagnostics,BR.ITTB_retained_vs_ITTB_excluded101,BR_fixed,ALL,magnitude_median,4.66370776341095,4.540295508539426,0.12341225487152396,mag,"ITTB excluded n_non_na=101/101, IQR=0.578"
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,stalta_peak_z_median,4.07284555346495,3.029776986448769,1.0430685670161814,ratio,ITTB IQR=3.950 vs Other12 IQR=2.966
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,stalta_peak_z_mean,3.597872307393781,3.655898432650662,-0.05802612525688122,ratio,"n_ITTB=167, n_other12=11473"
+physical_diagnostics,BR.ITTB_retained_vs_ITTB_excluded101,BR_fixed,ALL,stalta_peak_z_median,4.07284555346495,0.0,4.07284555346495,ratio,"ITTB excluded n_non_na=101/101, IQR=0.000"
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,spectral_centroid_hz_median,18.841083438057538,2.239167187078701,16.60191625097884,Hz,ITTB IQR=17.392 vs Other12 IQR=4.539
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,spectral_centroid_hz_mean,12.97370370814065,5.6582419275772535,7.315461780563397,Hz,"n_ITTB=167, n_other12=11473"
+physical_diagnostics,BR.ITTB_retained_vs_ITTB_excluded101,BR_fixed,ALL,spectral_centroid_hz_median,18.841083438057538,0.0,18.841083438057538,Hz,"ITTB excluded n_non_na=101/101, IQR=0.000"
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,rectilinearity_3c_median,0.9999998503233186,0.9043505586087397,0.09564929171457892,unitless,ITTB IQR=0.002 vs Other12 IQR=0.167
+physical_diagnostics,BR.ITTB_retained_vs_other12_retained,BR_fixed,ALL,rectilinearity_3c_mean,0.9947049631097065,0.8601319056136243,0.13457305749608217,unitless,"n_ITTB=167, n_other12=11473"
+physical_diagnostics,BR.ITTB_retained_vs_ITTB_excluded101,BR_fixed,ALL,rectilinearity_3c_median,0.9999998503233186,0.9907965256057536,0.00920332471756502,unitless,"ITTB excluded n_non_na=101/101, IQR=0.011"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,C40,Delta_MAE_s,1.6462610522137335,1.6620211945879229,-0.015760142374189323,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.015760 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,C40,Delta_MAE_s,3.0019128196078415,1.6620211945879229,1.3398916250199187,s,"BR.ITTB alone A=6.8575 s, B=9.8594 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,C40,p_star,0.4113549403490327,0.41736469466213794,-0.006009754313105242,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,C40,MAE_A_minus_E1_center_s,-1.2943763659048626,-1.2818361698221699,-0.012540196082692745,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,CZ40,Delta_MAE_s,1.7671673784901534,1.768276215081671,-0.0011088365915177256,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.001109 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,CZ40,Delta_MAE_s,1.1512940313725506,1.768276215081671,-0.6169821837091205,s,"BR.ITTB alone A=6.8230 s, B=7.9743 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,CZ40,p_star,0.38986007930420763,0.3929300550118033,-0.0030699757075956513,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,CZ40,MAE_A_minus_E1_center_s,-0.2906861919656025,-0.2863437411592873,-0.0043424508063152345,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,Z40,Delta_MAE_s,1.7099562564409527,1.7087841547410523,0.0011721016999004519,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = -0.001172 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,Z40,Delta_MAE_s,0.8912578549019594,1.7087841547410523,-0.8175262998390929,s,"BR.ITTB alone A=7.7300 s, B=8.6213 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,Z40,p_star,0.33687995512618824,0.3383608815634497,-0.0014809264372614428,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,Z40,MAE_A_minus_E1_center_s,-0.36078452167958996,-0.35257977494512893,-0.008204746734461033,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,C20,Delta_MAE_s,1.7881041258186121,1.794727257511881,-0.00662313169326878,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.006623 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,C20,Delta_MAE_s,2.2957478509803932,1.794727257511881,0.5010205934685124,s,"BR.ITTB alone A=6.8062 s, B=9.1020 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,C20,p_star,0.38607747033191037,0.3895637005001184,-0.0034862301682080377,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,C20,MAE_A_minus_E1_center_s,-1.2255538386817646,-1.2157683748056405,-0.009785463876124112,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,CZ20,Delta_MAE_s,1.9662132968589905,1.9680447548830637,-0.0018314580240732514,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.001831 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,CZ20,Delta_MAE_s,1.674597321568629,1.9680447548830637,-0.2934474333144348,s,"BR.ITTB alone A=6.9288 s, B=8.6034 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,CZ20,p_star,0.39836363273671815,0.3994125401057246,-0.0010489073690064243,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,CZ20,MAE_A_minus_E1_center_s,-0.4504567753451534,-0.4446349938256553,-0.0058217815194980815,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,Z20,Delta_MAE_s,2.043549726616182,2.0480930113206886,-0.0045432847045066005,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.004543 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,Z20,Delta_MAE_s,1.770265447058823,2.0480930113206886,-0.2778275642618655,s,"BR.ITTB alone A=7.4684 s, B=9.2387 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,Z20,p_star,0.362619467609848,0.3652028757847566,-0.002583408174908597,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,Z20,MAE_A_minus_E1_center_s,-0.2522570703260607,-0.24579181335700717,-0.006465256969053534,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,PhaseNet_static,Delta_MAE_s,2.2506498577572605,2.2602276838801982,-0.009577826122937783,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.009578 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,PhaseNet_static,Delta_MAE_s,2.881979141176474,2.2602276838801982,0.6217514572962757,s,"BR.ITTB alone A=7.8682 s, B=10.7502 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,PhaseNet_static,p_star,0.39926009706944254,0.40147699182846946,-0.0022168947590269217,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,PhaseNet_static,MAE_A_minus_E1_center_s,0.19974602471007952,0.2087844249666322,-0.00903840025655267,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,PhaseNet_dynamic,Delta_MAE_s,3.2112847776399143,3.213966545247216,-0.002681767607301655,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.002682 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,PhaseNet_dynamic,Delta_MAE_s,2.783334549019607,3.213966545247216,-0.43063199622760884,s,"BR.ITTB alone A=8.6438 s, B=11.4272 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,PhaseNet_dynamic,p_star,0.5286381909884668,0.5307171208253586,-0.0020789298368918407,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,PhaseNet_dynamic,MAE_A_minus_E1_center_s,0.39216833763550873,0.40808098529568504,-0.015912647660176304,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_fixed,E1_fixed_center_15s,E1_MAE_s,7.433665929760982,7.434051883743662,-0.0003859539826800429,s,Change in E1 constant baseline MAE when dropping BR.ITTB
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_fixed,E1_fixed_center_15s,E1_MAE_s,7.476597647058824,7.434051883743662,0.0425457633151618,s,Single-station BR.ITTB E1 baseline MAE vs full-sample
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,C40,Delta_MAE_s,0.19982075790085277,0.21986740028745988,-0.02004664238660711,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.020047 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_dense,C40,Delta_MAE_s,1.747768616423004,0.21986740028745988,1.527901216135544,s,"BR.ITTB alone A=8.8424 s, B=10.5902 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,C40,p_star,0.35102636559770206,0.35456426107109845,-0.0035378954733963908,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,C40,MAE_A_minus_E1_center_s,-2.5628933827707927,-2.533760117578031,-0.029133265192761826,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,CZ40,Delta_MAE_s,0.667408622608835,0.673648817159453,-0.006240194550617972,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.006240 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_dense,CZ40,Delta_MAE_s,0.7466109419834277,0.673648817159453,0.07296212482397468,s,"BR.ITTB alone A=7.9583 s, B=8.7049 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,CZ40,p_star,0.41983871126306577,0.42191597822127686,-0.002077266958211088,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,CZ40,MAE_A_minus_E1_center_s,-2.1156938588588092,-2.0991029781977737,-0.016590880661035534,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,Z40,Delta_MAE_s,0.36750149225679013,0.3684572412352001,-0.0009557489784099427,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.000956 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_dense,Z40,Delta_MAE_s,-0.4636672093323571,0.3684572412352001,-0.8321244505675571,s,"BR.ITTB alone A=9.4445 s, B=8.9808 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,Z40,p_star,0.3706473351535538,0.37081591945557413,-0.00016858430202032482,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,Z40,MAE_A_minus_E1_center_s,-1.8661252196006952,-1.8388684440396972,-0.027256775560998037,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,C20,Delta_MAE_s,0.24899371824757388,0.26930025310943445,-0.02030653486186057,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.020307 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_dense,C20,Delta_MAE_s,1.6595394244883075,0.26930025310943445,1.390239171378873,s,"BR.ITTB alone A=8.8266 s, B=10.4861 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,C20,p_star,0.353688707980055,0.35686610786017214,-0.003177399880117171,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,C20,MAE_A_minus_E1_center_s,-2.5341799397264424,-2.5059718795211525,-0.028208060205289875,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,CZ20,Delta_MAE_s,0.80379320278983,0.8084337522056352,-0.004640549415805162,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.004641 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_dense,CZ20,Delta_MAE_s,0.678347303740256,0.8084337522056352,-0.1300864484653792,s,"BR.ITTB alone A=7.9190 s, B=8.5973 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,CZ20,p_star,0.4366745958614253,0.4377172061441437,-0.0010426102827184036,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,CZ20,MAE_A_minus_E1_center_s,-2.2102736701925023,-2.1936213384371674,-0.01665233175533487,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,Z20,Delta_MAE_s,0.6240874576313052,0.6222236245008569,0.0018638331304483557,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = -0.001864 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_dense,Z20,Delta_MAE_s,-0.5476597787768069,0.6222236245008569,-1.1698834032776637,s,"BR.ITTB alone A=9.5536 s, B=9.0059 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,Z20,p_star,0.402746554101291,0.40274669896093357,-1.448596425590587e-07,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,Z20,MAE_A_minus_E1_center_s,-1.9017134227381103,-1.870960553001213,-0.03075286973689728,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,PhaseNet_dynamic,Delta_MAE_s,1.6593537398227578,1.6619084934525006,-0.0025547536297427786,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.002555 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_dense,PhaseNet_dynamic,Delta_MAE_s,1.4236344980994158,1.6619084934525006,-0.2382739953530848,s,"BR.ITTB alone A=10.2374 s, B=11.6611 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,PhaseNet_dynamic,p_star,0.5426838577029004,0.5438626164934777,-0.0011787587905772723,weight_share,Ranking transition threshold p* after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,PhaseNet_dynamic,MAE_A_minus_E1_center_s,-1.436047185888059,-1.4031611079486357,-0.03288607793942333,s,Strategy A margin vs E1_fixed_center_15s after dropping BR.ITTB vs full
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_dense,E1_fixed_center_15s,E1_MAE_s,10.079085113984782,10.078076056656059,0.0010090573287229176,s,Change in E1 constant baseline MAE when dropping BR.ITTB
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_dense,E1_fixed_center_15s,E1_MAE_s,9.962857481067253,10.078076056656059,-0.11521857558880555,s,Single-station BR.ITTB E1 baseline MAE vs full-sample
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_pairs,C40,Delta_drift_s,1.7273903490290259,1.7742810075917657,-0.04689065856273977,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.046891 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_pairs,C40,Delta_drift_s,5.878292682926829,1.7742810075917657,4.104011675335063,s,"BR.ITTB alone A=10.1598 s, B=16.0381 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_pairs,CZ40,Delta_drift_s,1.4645324787098353,1.4720771151363206,-0.007544636426485285,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.007545 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_pairs,CZ40,Delta_drift_s,1.198536585365855,1.4720771151363206,-0.2735405297704656,s,"BR.ITTB alone A=10.2405 s, B=11.4390 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_pairs,Z40,Delta_drift_s,1.3294108496718813,1.321348318806539,0.008062530865342366,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = -0.008063 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_pairs,Z40,Delta_drift_s,-0.009024390243902522,1.321348318806539,-1.3303727090504414,s,"BR.ITTB alone A=11.8873 s, B=11.8783 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_pairs,C20,Delta_drift_s,1.8839384617448367,1.9060899506266988,-0.022151488881862136,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.022151 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_pairs,C20,Delta_drift_s,3.407479674796748,1.9060899506266988,1.5013897241700493,s,"BR.ITTB alone A=10.4458 s, B=13.8533 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_pairs,CZ20,Delta_drift_s,1.7347255501046834,1.7348988722549183,-0.00017332215023491138,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.000173 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_pairs,CZ20,Delta_drift_s,1.4113008130081308,1.7348988722549183,-0.32359805924678753,s,"BR.ITTB alone A=10.6844 s, B=12.0957 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_pairs,Z20,Delta_drift_s,1.2996289366312646,1.3043397946366195,-0.004710858005354979,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.004711 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_pairs,Z20,Delta_drift_s,1.3671544715447137,1.3043397946366195,0.06281467690809417,s,"BR.ITTB alone A=11.3000 s, B=12.6672 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_pairs,PhaseNet_static,Delta_drift_s,0.31782123836948273,0.3396657232803098,-0.021844484910827078,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.021844 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_pairs,PhaseNet_static,Delta_drift_s,3.356422764227645,0.3396657232803098,3.016757040947335,s,"BR.ITTB alone A=12.2709 s, B=15.6273 s"
+drop_ittb_impact,omit_BR.ITTB_vs_full,BR_pairs,PhaseNet_dynamic,Delta_drift_s,0.9547490432151307,0.9705477942107107,-0.015798750995580035,s,Influence_ITTB = Delta_full - Delta^(-ITTB) = +0.015799 s
+ittb_individual_vs_full,BR.ITTB_alone_vs_full,BR_pairs,PhaseNet_dynamic,Delta_drift_s,1.8521544715447138,0.9705477942107107,0.8816066773340031,s,"BR.ITTB alone A=13.4515 s, B=15.3037 s"

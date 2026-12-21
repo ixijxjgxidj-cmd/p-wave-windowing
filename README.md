@@ -1,54 +1,76 @@
 # How evaluation window placement affects the ranking of training strategies for P-wave picking
 
-**Merged artwork edition.** This source tree supersedes the code in `p-wave-windowing-reproduction.zip` for Figures 3–5. For a full replay, take `esin-window-data.zip` and `esin-tcn-heads.zip` from that bundle and place them beside this directory. The data, model parameters and statistics are unchanged.
+[![Software DOI](https://img.shields.io/badge/Software%20DOI-10.5281%2Fzenodo.25299211-blue.svg)](https://doi.org/10.5281/zenodo.25299211)
+[![Data DOI](https://img.shields.io/badge/Data%20DOI-10.5281%2Fzenodo.25502197-green.svg)](https://doi.org/10.5281/zenodo.25502197)
+[![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-yellow.svg)](LICENSE)
+[![Data License: CC BY 4.0](https://img.shields.io/badge/Data%20License-CC%20BY%204.0-lightgrey.svg)](DATA_LICENSE.md)
 
-[中文使用说明](README_ZH.md) · [Models and waveform inputs](MODELS.md) · [Provenance and reuse](PROVENANCE.md)
+[中文使用说明](README_ZH.md) · [Models and checkpoints](MODELS.md) · [Provenance and scope](PROVENANCE.md) · [Experiment pipelines](experiments/README.md) · [Online Resources 1–5](Online_Resources/Online_Resources_1_to_5.md)
 
-This repository accompanies the ESIN v4 manuscript and its four online resources, assembled on 16 December 2026. It compares two training strategies for locating one reference P arrival in a 30 s seismic window. Strategy A restricts training arrivals to the middle 24 s. Strategy B expands the range toward both edges. All paired differences use **B − A**. Negative differences favor B.
+## Release Identifiers (`v1.0.0`, 2026-12-22)
 
-## Reproduce the paper
+- **GitHub repository:** [https://github.com/ixijxjgxidj-cmd/p-wave-windowing](https://github.com/ixijxjgxidj-cmd/p-wave-windowing) (tag [`v1.0.0`](https://github.com/ixijxjgxidj-cmd/p-wave-windowing/releases/tag/v1.0.0))
+- **Zenodo Software DOI (MIT):** [`https://doi.org/10.5281/zenodo.25299211`](https://doi.org/10.5281/zenodo.25299211)
+- **Zenodo Companion Derived Data DOI (CC BY 4.0):** [`https://doi.org/10.5281/zenodo.25502197`](https://doi.org/10.5281/zenodo.25502197)
 
-Use Python 3.13 in a fresh environment. Run the commands from the directory containing this README. The first command checks every distributed file using the standard library. The remaining commands install the analysis dependencies and generate the tables and five figures from the included summaries. Execution after installation is offline and CPU only.
+This release accompanies the revised *Earth Science Informatics* manuscript (5 tables, 6 main figures, Online Resources 1–5 with 22 numbered supplementary tables and 4 supplementary figures). It examines how training- and evaluation-window placement interact across fixed TCN models (conventional `C`, frozen SeisLM-base `Z`, fused `CZ`), matched-session explicit-time and interior-augmented ablations, symmetric 40-epoch TCN expanded-window checkpoint selection, and static/dynamic per-epoch PhaseNet pickers trained from scratch on Corinth Rift (CRLBD) records and transferred without retraining to California (CEED), the Pacific Northwest (PNSN), and Brazil (BR).
+
+All paired differences use **B − A** (expanded minus restricted); negative values favor Strategy B.
+
+## Quickstart 1 — Verify Repository Integrity (Stdlib Only)
 
 ```sh
 python verify.py
-python -m pip install -r requirements.txt
-python reproduce.py
 ```
 
-Open `results/Tables.md`, `results/figures/Fig1.pdf` through `Fig5.pdf`, or `results/verification.json`. The renderer also writes PNGs. Use `--formats pdf png svg eps tiff` for all five formats or `--no-figures` for a numerical check. Set `--out` to keep separate runs. The PDF layout uses Arial when available. Other fonts and Matplotlib versions can change text metrics and file hashes.
+## Quickstart 2 — Offline Replay of Revision Additions (15 Checks, No External Downloads)
 
-Table 1 reproduces the descriptive source inventory. Table 2 uses the retained sample counts. Table 3 uses the unrounded 40-epoch CZ estimates, archived intervals and native-grid PhaseNet summaries. The renderer checks Tables 2–3 against the text of the English manuscript. The default run checks the published summaries and uses their stored limits.
-
-## Replay from saved predictions
-
-Keep `esin-window-data.zip` beside the repository directory. The complete reproduction bundle includes both companion ZIPs. The program reads the ZIP directly. An extracted `esin-window-data` directory also works. The companion contains 13 Parquet tables. Each table is checked against its recorded SHA-256 before use.
+Requires only `numpy` and `pandas`. Runs strictly offline on the integer-indexed arrays inside [`Reproduction/inputs/`](Reproduction/inputs/) and validates all outputs against [`Online_Resources/Tables/`](Online_Resources/Tables/):
 
 ```sh
+python -B -X utf8 Reproduction/replay.py --out replay_results
+```
+
+Covers unified 10,000-draw fixed-base-weight crossed earthquake-by-station resampling (CRLBD interactions, ablations, BR PhaseNet), BR 14-threshold and matched-detection-rate discrete/continuous curves, BR 19-position dense-shift and 312/936-fold leave-one-station-out checks, unconditional `p*` quantiles, and exact reconstruction of the 126-test Holm multiplicity table. See [`Reproduction/README.md`](Reproduction/README.md).
+
+## Quickstart 3 — Core Baseline Table/Figure & Window-Level Replay
+
+Download `esin-window-data.zip` (and optionally `esin-tcn-heads.zip`) from the companion Zenodo Dataset deposit (`https://doi.org/10.5281/zenodo.25502197`) and place them compressed beside this repository directory:
+
+```sh
+python -m pip install -r requirements.txt
 python reproduce.py --data ../esin-window-data.zip --intervals figures
 ```
 
-This command rebuilds the CRLBD partitions and both crop draws, checks the BR stratified sample and uses 278,663 evaluation windows and 76,354 complete overlapping pairs. It verifies all 168 strategy comparisons and 504 seed-specific pairs. Recomputed values appear in `results/recomputed_pooled.csv`, `recomputed_by_seed.csv`, `recomputed_phasenet.csv` and `recomputed_intervals.csv`.
+Running `python reproduce.py` without `--data` reproduces the core baseline tables and figures from the archived summaries in `source_data/` and `resources/`.
 
-| Option | Additional calculation |
-| --- | --- |
-| `--data PATH` | Window-derived point estimates, seed results, position contributions, repeated picks and available PhaseNet errors |
-| `--intervals primary` | Ten paired C and CZ intervals for the two CRLBD evaluation rules and three external fixed grids at 40 epochs |
-| `--intervals figures` | 94 paired intervals and 120 individual intervals covering the main C and CZ results, six bins, BR segments, 19 dense offsets and both pair samples |
+## Repository Layout
 
-The full replay checks recomputed estimates against the sources used for rendering. The finer numerical precision in the CSVs matters when rounding differences. In the 40-epoch CZ comparison the restricted and expanded CRLBD windows give +0.033 s and −0.540 s respectively. The fixed-grid differences for California, the Pacific Northwest and Brazil are −0.837 s, −0.621 s and +1.768 s.
+| Path | Description |
+|---|---|
+| `windowing/`, `verify.py`, `reproduce.py`, `train.py`, `predict.py`, `check_models.py` | Core portable package for feature extraction, TCN training/inference, baseline replay, and figure rendering (v4 baseline compatible) |
+| `Reproduction/` | Self-contained 2026-12-21 offline replay suite (`replay.py`, `threshold_analysis.py`, integer-indexed `.npz` inputs, PCG64 multiplier schedules) |
+| `Online_Resources/` | Full Online Resources 1–5 guides (`ESM_1_Guide.md`–`ESM_5_Guide.md`, combined MD), Figs. S1–S4 PNGs, and all 158 full-precision tables under `Tables/OR1`–`OR5` |
+| `experiments/` | Sanitized scientific pipelines for E1 (pairing gain), E5 (static/dynamic PhaseNet), E7/E3 (external transfer & 14 thresholds), E8 (same-platform explicit-time & interior-augmented ablations), E9–E11 (weighting, `E10` additive decomposition, 312/936-fold BR LOSO), symmetric 40-epoch TCN expanded validation, and 2026-12-21 revision analyses/figures |
+| `metadata/`, `source_data/`, `resources/` | Provenance digests, Fig. 2 RESIF.CL waveform excerpt metadata, and baseline summary tables |
+| `LICENSE`, `DATA_LICENSE.md`, `CITATION.cff`, `.zenodo.json` | Dual-license terms (MIT for code; CC BY 4.0 for author-derived data) and citation metadata |
 
-**Scope.** California PhaseNet is available at summary level. The companion contains window-level PhaseNet picks for the Pacific Northwest and BR. Paired PhaseNet intervals, sensitivity intervals outside the replay schedule and simulation calibration results remain archived estimates. The lower endpoint of the California Z-only 20-epoch trailing-bin interval was unverified and remains blank. See [Online Resource 3](resources/ESM_3/Guide.md) for the reason.
+## Companion Zenodo Derived Data Deposit (`https://doi.org/10.5281/zenodo.25502197`)
 
-## Paper map
+Large window-level prediction archives and trained checkpoints are stored on Zenodo under CC BY 4.0:
 
-| Paper section | Implementation | Inputs and definitions |
-| --- | --- | --- |
-| §§2–3.1, Tables 1–2, Figs. 1–2 | [Window construction](windowing/windows.py), [native-rate filtering and orientation](windowing/resampling.py) | [Online Resource 1](resources/ESM_1/Guide.md) |
-| §§3.2–3.3 | [Feature and TCN routines](windowing/core.py), [inference](predict.py), [training](train.py) | [Online Resource 2](resources/ESM_2/Guide.md), [36 selections](resources/ESM_2/selection.csv) |
-| §§3.4–3.5, Fig. 3 | [Window and pair scoring](windowing/analysis.py), [resampling](windowing/intervals.py) | [Online Resource 3](resources/ESM_3/Guide.md) |
-| §4, Table 3, Figs. 4–5 | [Tables](windowing/tables.py), [figures](windowing/figures.py) | [Online Resource 4](resources/ESM_4/Guide.md), [figure data](source_data) |
+1. `esin-window-data.zip` — 13 Parquet tables (278,663 windows & 76,354 overlapping pairs across CRLBD, CEED, PNSN, BR).
+2. `esin-tcn-heads.zip` — 36 locked baseline TCN readout heads (`A/B × C/Z/CZ × 20/40 epochs × 3 seeds`).
+3. `esin-online-resources-1-to-5-v1.0.0.zip` — Online Resources 1–5 PDF, Markdown guides, Figs. S1–S4, and all 158 CSV/JSON/MD tables.
+4. `esin-revision-replay-inputs-v1.0.0.zip` — Standalone copy of the integer-indexed `Reproduction/inputs/` archive.
+5. `esin-phasenet-external-and-dynamic-predictions-v1.0.0.zip` — E7 CEED/PNSN PhaseNet Parquet predictions and E5 dynamic per-epoch PhaseNet Parquet predictions (6 panels).
+6. `esin-tcn40-expval-predictions-v1.0.0.zip` — 54 `.npz` prediction files and summary tables for the symmetric 40-epoch TCN expanded-window checkpoint-selection suite (18 runs, 720 checkpoints).
+7. `esin-e8-ablation-predictions-and-checkpoints-v1.0.0.zip` — 12 E8 ablation `.npz` prediction files and 13 locally staged E8 `C`/`C_no_time` `.pt` checkpoints.
 
-Figure 2 includes a demeaned excerpt of a vertical-component trace from [RESIF.CL](https://doi.org/10.15778/RESIF.CL). See [source credits and processing](PROVENANCE.md#figure-2-waveform).
+*Scope note on checkpoints & pretrained references:* California (CEED) pretrained PhaseNet reference results are available at summary level only (`Online_Resources/Tables/OR4/`). Raw seismic waveforms and third-party pretrained model weights (`SeisLM-base`, `SeisBench` PhaseNet original & INSTANCE v2) are excluded and fetched directly from upstream providers. See [MODELS.md](MODELS.md) and [PROVENANCE.md](PROVENANCE.md) for full details.
 
-The 32 CSVs in `resources/` retain the published package layout. The BR arm table occurs in both Resources 3 and 4. [Model instructions](MODELS.md) cover the optional `esin-tcn-heads.zip` archive, new waveform predictions and the training workflow. No model weights are needed for the paper replay.
+## License
+
+- Original software: **MIT License** ([LICENSE](LICENSE))
+- Author-derived tables, replay arrays, and readout checkpoints: **CC BY 4.0** ([DATA_LICENSE.md](DATA_LICENSE.md))
+- Third-party upstream data and pretrained models remain under their respective licenses.

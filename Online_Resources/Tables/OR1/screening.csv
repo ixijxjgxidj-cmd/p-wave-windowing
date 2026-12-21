@@ -1,0 +1,34 @@
+dataset,stage,events,stations,records,windows
+CRLBD,All event records,13918,128,224573,
+CRLBD,Official dev,1392,105,22746,
+CRLBD,dev at reserved stations,1389,18,6461,
+CRLBD,Official test,4176,118,67727,
+CRLBD,Official train,8350,112,134100,
+CRLBD,train at reserved stations,8324,21,38179,
+CRLBD,After station and test exclusions,9742,98,112206,
+CRLBD,Development before event division,1392,87,16285,
+CRLBD,Training per applied rule,8350,91,95921,95921
+CRLBD,Validation per applied rule,696,82,8306,8306
+CRLBD,Held out per applied rule,696,77,7979,7979
+CEED,All event records,19182,1157,72144,
+CEED,NCEDC,9463,706,36798,
+CEED,SCEDC,9719,493,35346,
+CEED,No supported window,711,170,864,
+PNSN,Catalog pairs,4705,762,78648,
+PNSN,At least one numerical window,4682,717,72590,
+PNSN,Eligible across all units,4674,717,71883,71883
+PNSN,Eligible acceleration,909,319,4604,4604
+PNSN,Eligible velocity,4669,426,66904,66904
+PNSN,Eligible voltage,375,1,375,375
+BR,Within 30 degrees,1297,14,6244,
+BR,Excluded for gaps or overlaps,75,9,78,
+BR,Excluded for insufficient continuous span below 45 s,3,2,3,
+BR,Excluded for missing channel,182,1,182,
+BR,Excluded for zero variance channel,84,1,84,
+BR,Continuous records passing screening,1293,13,5897,
+BR,Fixed before window screening,1293,13,5897,11741
+CEED,Fixed primary,19108,1098,71280,141842
+PNSN,Fixed primary,4672,716,71508,71508
+BR,Fixed primary,1293,13,5848,11640
+BR,Dense draw,963,13,2000,
+BR,Dense after window screening,961,13,1986,37715

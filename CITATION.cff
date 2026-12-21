@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, Online Resources, or companion derived data, please cite both the software release and the companion Zenodo dataset deposit alongside the manuscript."
+title: "How evaluation window placement affects the ranking of training strategies for P-wave picking — Analysis and Reproducibility Software"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+doi: "10.5281/zenodo.25299211"
+repository-code: "https://github.com/ixijxjgxidj-cmd/p-wave-windowing"
+authors:
+  - family-names: "Cheng"
+    given-names: "Wenhao"
+    affiliation: "Jiangxi University of Water Resources and Electric Power"
+keywords:
+  - P-wave picking
+  - deep learning
+  - seismic waveforms
+  - window placement
+  - cross-regional transfer
+  - cross-window consistency
+  - reproducibility
+references:
+  - type: dataset
+    title: "How evaluation window placement affects the ranking of training strategies for P-wave picking — Derived Evaluation Tables, Window-Level Predictions, and Readout Checkpoints"
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.25502197"
+    license: CC-BY-4.0
+    authors:
+      - family-names: "Cheng"
+        given-names: "Wenhao"
+        affiliation: "Jiangxi University of Water Resources and Electric Power"

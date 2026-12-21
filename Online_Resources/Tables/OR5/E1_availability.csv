@@ -1,0 +1,85 @@
+panel,model,windows_each,streams,status
+BR,Z,11640,6,complete
+BR,C,11640,6,complete
+BR,CZ,11640,6,complete
+BR,C_no_time,11640,6,complete
+BR,CZ_no_time,11640,6,complete
+BR,CZ_match,11640,6,complete
+BR,CZ_static,11640,6,complete
+BR,PhaseNet_restricted,11640,6,complete
+BR,PhaseNet_full,11640,6,complete
+BR,PhaseNet_250,11640,6,complete
+BR,PhaseNet_original_250,11640,1,complete
+BR,PhaseNet_original_dense,11640,1,complete
+BR,PhaseNet_instance_250,11640,1,complete
+BR,PhaseNet_instance_dense,11640,1,complete
+BR_dense,Z,37715,6,complete
+BR_dense,C,37715,6,complete
+BR_dense,CZ,37715,6,complete
+BR_dense,C_no_time,0,0,EXP-113 did not score this panel
+BR_dense,CZ_no_time,0,0,EXP-113 did not score this panel
+BR_dense,CZ_match,0,0,EXP-113 did not score this panel
+BR_dense,CZ_static,0,0,EXP-113 did not score this panel
+BR_dense,PhaseNet_restricted,0,0,EXP-113 did not score this panel
+BR_dense,PhaseNet_full,0,0,EXP-113 did not score this panel
+BR_dense,PhaseNet_250,0,0,EXP-113 did not score this panel
+BR_dense,PhaseNet_original_250,37715,1,complete
+BR_dense,PhaseNet_original_dense,37715,1,complete
+BR_dense,PhaseNet_instance_250,37715,1,complete
+BR_dense,PhaseNet_instance_dense,37715,1,complete
+CRLBD_A,Z,7979,6,complete
+CRLBD_A,C,7979,6,complete
+CRLBD_A,CZ,7979,6,complete
+CRLBD_A,C_no_time,7979,6,complete
+CRLBD_A,CZ_no_time,7979,6,complete
+CRLBD_A,CZ_match,7979,6,complete
+CRLBD_A,CZ_static,7979,6,complete
+CRLBD_A,PhaseNet_restricted,7979,6,complete
+CRLBD_A,PhaseNet_full,7979,6,complete
+CRLBD_A,PhaseNet_250,7979,6,complete
+CRLBD_A,PhaseNet_original_250,0,0,no matched pretrained stream
+CRLBD_A,PhaseNet_original_dense,0,0,no matched pretrained stream
+CRLBD_A,PhaseNet_instance_250,0,0,no matched pretrained stream
+CRLBD_A,PhaseNet_instance_dense,0,0,no matched pretrained stream
+CRLBD_B,Z,7979,6,complete
+CRLBD_B,C,7979,6,complete
+CRLBD_B,CZ,7979,6,complete
+CRLBD_B,C_no_time,7979,6,complete
+CRLBD_B,CZ_no_time,7979,6,complete
+CRLBD_B,CZ_match,7979,6,complete
+CRLBD_B,CZ_static,7979,6,complete
+CRLBD_B,PhaseNet_restricted,7979,6,complete
+CRLBD_B,PhaseNet_full,7979,6,complete
+CRLBD_B,PhaseNet_250,7979,6,complete
+CRLBD_B,PhaseNet_original_250,0,0,no matched pretrained stream
+CRLBD_B,PhaseNet_original_dense,0,0,no matched pretrained stream
+CRLBD_B,PhaseNet_instance_250,0,0,no matched pretrained stream
+CRLBD_B,PhaseNet_instance_dense,0,0,no matched pretrained stream
+CEED,Z,141842,6,complete
+CEED,C,141842,6,complete
+CEED,CZ,141842,6,complete
+CEED,C_no_time,141842,6,complete
+CEED,CZ_no_time,141842,6,complete
+CEED,CZ_match,141842,6,complete
+CEED,CZ_static,141842,6,complete
+CEED,PhaseNet_restricted,0,0,EXP-113 did not score this panel
+CEED,PhaseNet_full,0,0,EXP-113 did not score this panel
+CEED,PhaseNet_250,0,0,EXP-113 did not score this panel
+CEED,PhaseNet_original_250,141842,1,complete
+CEED,PhaseNet_original_dense,141842,1,complete
+CEED,PhaseNet_instance_250,141842,1,complete
+CEED,PhaseNet_instance_dense,141842,1,complete
+PNSN,Z,71508,6,complete
+PNSN,C,71508,6,complete
+PNSN,CZ,71508,6,complete
+PNSN,C_no_time,71508,6,complete
+PNSN,CZ_no_time,71508,6,complete
+PNSN,CZ_match,71508,6,complete
+PNSN,CZ_static,71508,6,complete
+PNSN,PhaseNet_restricted,0,0,EXP-113 did not score this panel
+PNSN,PhaseNet_full,0,0,EXP-113 did not score this panel
+PNSN,PhaseNet_250,0,0,EXP-113 did not score this panel
+PNSN,PhaseNet_original_250,0,0,no matched pretrained stream
+PNSN,PhaseNet_original_dense,71508,1,complete
+PNSN,PhaseNet_instance_250,0,0,no matched pretrained stream
+PNSN,PhaseNet_instance_dense,71508,1,complete

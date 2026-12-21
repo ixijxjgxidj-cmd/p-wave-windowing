@@ -1,0 +1,4 @@
+input,channels,projection,eight_blocks,output,trainable_total
+C,46,1504,24832,33,26369
+Z,240,7712,24832,33,32577
+CZ,286,9184,24832,33,34049

@@ -1,0 +1,4 @@
+dataset,input,epoch_budget,evaluation,position_s,contrast,metric,method,level_pct,analysis,replicates,estimate_s,lower_s,upper_s,lower_z_vs_100k,upper_z_vs_100k,seed_PCG64,block_size
+CEED,Z,20,fixed,"[27,29.93]",B_Z-A_Z,mae_s,crossed_poisson,95,original,10000,-4.5705331597738,-4.774278103238925,-4.281959981510098,1.6102656423526986,2.29961368243626,PCG64:291392257325133539657380574045282256549,32
+CEED,Z,20,fixed,"[27,29.93]",B_Z-A_Z,mae_s,crossed_poisson,95,initial_check,2000,-4.5705331597738,-4.75130934236297,-4.284664861421028,2.243295942362358,1.4395669044490422,PCG64:132819930526016209233014952382707301949,64
+CEED,Z,20,fixed,"[27,29.93]",B_Z-A_Z,mae_s,crossed_poisson,95,follow_up,100000,-4.5705331597738,-4.768535481991367,-4.274185661681068,,,PCG64:SeedSequence(20261217107).spawn(10),32

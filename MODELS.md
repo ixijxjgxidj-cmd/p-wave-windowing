@@ -52,3 +52,14 @@ python predict.py windows.npy --trained ../trained --inputs C CZ Z --seislm ../s
 The preparation step verifies record identity, crop geometry and the archived feature-row order. The A cache has 95,921 training rows followed by 8,306 restricted validation rows. The B cache has 95,921 training rows. Both strategies use the A validation rows and channel statistics fitted on the A training rows. The training path excludes held-out and official test waveforms.
 
 The portable training loop runs 40 epochs continuously for each of 18 combinations of strategy, input and seed. It exports the earliest validation minimum at both budgets, retaining the optimizer and random state across epoch 20 in memory. Historical jobs resumed from a saved epoch-20 state. History files record every validation score. New training runs can differ across hardware, numerical libraries and feature extraction versions. See [Online Resource 2](resources/ESM_2/Guide.md) for the original precision checks and model settings.
+
+---
+
+## Expanded 2026-12-22 Suite & Archived Checkpoint Coverage
+
+In addition to the 36 baseline TCN readout heads in `esin-tcn-heads.zip` (`A/B × C/Z/CZ × 20/40 epochs × 3 seeds`), the revised manuscript includes:
+
+- **Matched-session explicit-time and interior-augmented ablations (`experiments/e8_time_ablation/`)**: 12 `C`/`C_no_time` fits and paired `CZ`/`CZ_no_time`/`CZ_matched_count` runs. Thirteen locally staged `C`/`C_no_time` `.pt` checkpoints and 12 `.npz` prediction files are archived in `esin-e8-ablation-predictions-and-checkpoints-v1.0.0.zip` on Zenodo (`https://doi.org/10.5281/zenodo.25502197`).
+- **Static and dynamic per-epoch PhaseNet (`experiments/e5_phasenet_training/`, `experiments/e7_e3_external_thresholds/`)**: 6 static and 6 dynamic PhaseNet models (268,443 trainable parameters; SeisBench v0.12.3) trained from scratch on CRLBD for 40 epochs (480 checkpoints scored under both restricted-A and expanded-B validation). Per-window predictions across evaluated panels are archived in `esin-phasenet-external-and-dynamic-predictions-v1.0.0.zip` on Zenodo; full training `.pt` checkpoints are retained in the primary research cloud archive and can be regenerated with the released training scripts and public CRLBD v1.0.1 waveforms.
+- **Symmetric 40-epoch TCN expanded-window checkpoint selection (`experiments/tcn40_expanded_validation/`)**: 18 single-session runs (720 checkpoints across C/Z/CZ × A/B × 3 seeds). All 54 prediction `.npz` arrays and summary CSV/JSON tables are archived in `esin-tcn40-expval-predictions-v1.0.0.zip` on Zenodo.
+- **Pretrained external references**: Original and INSTANCE v2 PhaseNet weights are fetched directly from SeisBench v0.12.3. Window-level predictions are archived for PNSN (100 Hz grid) and BR (100 Hz & 250-candidate grids); California (CEED) pretrained reference results are available at summary level only (`Online_Resources/Tables/OR4/`).

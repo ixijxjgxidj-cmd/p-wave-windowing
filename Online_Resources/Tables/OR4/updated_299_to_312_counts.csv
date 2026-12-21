@@ -1,0 +1,3 @@
+weighting_mode,old_panel_model_combinations,old_pooled_folds,new_static_dense_folds,total_pooled_folds,pooled_sign_reversals,total_seed_folds,seed_sign_reversals
+recomputed,23,299,13,312,0,936,3
+fixed_renormalized,23,299,13,312,0,936,3

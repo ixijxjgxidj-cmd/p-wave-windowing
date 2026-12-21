@@ -1,0 +1,50 @@
+scope,evidence,package,version,coverage
+C and CZ training,training and installation records,python,3.13.16,partial
+C and CZ training,training and installation records,torch,2.14.1+cu130,partial
+C and CZ training,training and installation records,cuda,13.0,partial
+C and CZ training,training and installation records,numpy,2.4.6,partial
+C and CZ training,training and installation records,scipy,1.16.3,partial
+C and CZ training,training and installation records,pandas,2.2.3,partial
+C and CZ training,training and installation records,matplotlib,3.10.0,partial
+C and CZ training,training and installation records,h5py,3.14.0,partial
+C and CZ training,training and installation records,obspy,1.5.2,partial
+C and CZ training,training and installation records,seisbench,0.12.3,partial
+C and CZ training,training and installation records,ml-collections,1.1.0,partial
+California and Pacific Northwest statistics,platform record,python,3.11.12,partial
+California and Pacific Northwest statistics,platform record,numpy,2.4.6,partial
+California and Pacific Northwest statistics,platform record,scipy,1.17.1,partial
+California paired analysis,analysis snapshot,python,3.11.12,partial
+California paired analysis,analysis snapshot,numpy,2.4.6,partial
+California paired analysis,analysis snapshot,scipy,1.17.1,partial
+California paired analysis,analysis snapshot,pandas,3.1.2,partial
+California paired analysis,analysis snapshot,pyarrow,26.0.1,partial
+California paired analysis,analysis snapshot,zstandard,0.26.0,partial
+Pacific Northwest paired analysis,analysis snapshot,python,3.11.12,partial
+Pacific Northwest paired analysis,analysis snapshot,numpy,2.4.6,partial
+Pacific Northwest paired analysis,analysis snapshot,scipy,1.17.1,partial
+Pacific Northwest paired analysis,analysis snapshot,pandas,3.1.2,partial
+Pacific Northwest paired analysis,analysis snapshot,pyarrow,26.0.1,partial
+Pacific Northwest paired analysis,analysis snapshot,zstandard,0.26.0,partial
+Brazil inference pilot,pilot runtime,python,3.11.12,partial
+Brazil inference pilot,pilot runtime,torch,2.15.0+cpu,partial
+Brazil inference pilot,pilot runtime,numpy,2.4.6,partial
+Brazil inference pilot,pilot runtime,pyarrow,26.0.1,partial
+Pacific Northwest preparation host,environment registry,python,3.12.3,partial
+Pacific Northwest preparation host,environment registry,torch,2.15.0+cpu,partial
+Pacific Northwest preparation host,environment registry,numpy,2.5.4,partial
+Pacific Northwest preparation host,environment registry,scipy,1.18.1,partial
+Pacific Northwest preparation host,environment registry,pandas,3.1.1,partial
+Pacific Northwest preparation host,environment registry,matplotlib,3.11.2,partial
+Pacific Northwest preparation host,environment registry,h5py,3.16.0,partial
+Pacific Northwest preparation host,environment registry,obspy,1.5.1,partial
+Pacific Northwest preparation host,environment registry,ml-collections,1.1.0,partial
+Reference environment,audited requirements,python,3.13.3,partial
+Reference environment,audited requirements,torch,2.13.0,partial
+Reference environment,audited requirements,numpy,2.5.2,partial
+Reference environment,audited requirements,scipy,1.18.0,partial
+Reference environment,audited requirements,pandas,3.0.5,partial
+Reference environment,audited requirements,matplotlib,3.11.1,partial
+Reference environment,audited requirements,obspy,1.5.0,partial
+Reference environment,audited requirements,seisbench,0.12.3,partial
+Reference environment,audited requirements,pyarrow,26.0.1,partial
+Reference environment,audited requirements,scikit-learn,1.9.0,partial

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "sha256": {
+    "paired_pooled.csv": "d3167463185938f8b54de4cc75bb381de2e2c8b5b1dcf64909f8d487aa403f62",
+    "estimates.csv": "1d1de88e1269f3a623f93d57cc42e08c3f8e9f8dd4ae164a0c2c259902b83bd9",
+    "paired.csv": "2970dc2b441a1a52c28c26635e6ce436421aa640625ac6f9d6f1fce2641e9379"
+  },
+  "atol": 2e-12,
+  "rtol": 0,
+  "delivery": {
+    "rows": 144,
+    "empty": 12,
+    "observed": 132,
+    "holm_tests": 126,
+    "partitions": 36,
+    "direct_values": 3276,
+    "max_abs_difference": 8.171241461241152e-14,
+    "gross_complements": 528,
+    "physics": {
+      "rows": 24,
+      "values": 264,
+      "max_abs_difference": 5.684341886080802e-14
+    }
+  },
+  "reference_check": {
+    "rows": 144,
+    "empty": 12,
+    "partitions": 36,
+    "physics": {
+      "rows": 24,
+      "values": 264,
+      "max_abs_difference": 4.973799150320701e-14
+    }
+  }
+}
