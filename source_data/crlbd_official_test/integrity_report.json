@@ -1,0 +1,282 @@
+{
+  "schema": "crlbd-official-test-integrity-report/1.0",
+  "dataset": "CRLBD v1.0.1",
+  "split": "official_test",
+  "raw_identity": {
+    "metadata_sha256": "91f0f622cd0508eef9d44ab2ec65e514d4d8583e8203f1ae49c171f82cbb94d1",
+    "waveforms_bytes": 32338608976,
+    "component_order": "ZNE",
+    "sampling_rate_hz": 100,
+    "window_samples": 3001,
+    "padding_or_clipping": false
+  },
+  "windowing_protocol": {
+    "restricted_rule": "12 equal 2s bins over [3, 27) s (samples [300, 2699]), deterministic SHA-256 rank%12 hash matching windows.py",
+    "expanded_rule": "Uniform over [0.07, 29.93] s (samples [7, 2993]), PCG64(2026122201) on sorted record_id, redraw on p_E==p_R",
+    "initial_R_eq_E_collisions_redrawn": 21,
+    "identical_R_E_starts_final": 0,
+    "restricted_bin_counts": {
+      "0": 5644,
+      "1": 5644,
+      "2": 5644,
+      "3": 5644,
+      "4": 5644,
+      "5": 5644,
+      "6": 5644,
+      "7": 5644,
+      "8": 5644,
+      "9": 5644,
+      "10": 5644,
+      "11": 5643
+    }
+  },
+  "screening": {
+    "total_official_test_records": 67727,
+    "excluded_total": 0,
+    "excluded_nonfinite_R": 0,
+    "excluded_nonfinite_E": 0,
+    "excluded_zerovar_R": 0,
+    "excluded_zerovar_E": 0,
+    "excluded_seen_in_train": 0,
+    "excluded_unseen_in_train": 0,
+    "eligible_paired_records": 67727
+  },
+  "strata": {
+    "all": {
+      "records": 67727,
+      "events": 4176,
+      "stations": 118,
+      "expanded_leading": 6628,
+      "expanded_interior": 54478,
+      "expanded_trailing": 6621
+    },
+    "seen_stations": {
+      "records": 48507,
+      "events": 4176,
+      "stations": 86,
+      "expanded_leading": 4766,
+      "expanded_interior": 38979,
+      "expanded_trailing": 4762
+    },
+    "unseen_stations": {
+      "records": 19220,
+      "events": 4170,
+      "stations": 32,
+      "expanded_leading": 1862,
+      "expanded_interior": 15499,
+      "expanded_trailing": 1859
+    },
+    "station_heldout_false": {
+      "records": 48516,
+      "events": 4176,
+      "stations": 95,
+      "expanded_leading": 4766,
+      "expanded_interior": 38987,
+      "expanded_trailing": 4763
+    },
+    "station_heldout_true": {
+      "records": 19211,
+      "events": 4170,
+      "stations": 23,
+      "expanded_leading": 1862,
+      "expanded_interior": 15491,
+      "expanded_trailing": 1858
+    },
+    "train_station_count_reference": 91,
+    "train_or_val_station_count_reference": 96
+  },
+  "overlap_audit": {
+    "shared_earthquakes_with_train_val_dev": 0,
+    "shared_earthquakes_with_all_nontest": 0,
+    "shared_record_ids_with_all_nontest": 0,
+    "extracted_30s_window_overlap_R_with_train_val_dev": {
+      "overlap_pairs": 0,
+      "test_rows_overlapping": 0,
+      "ref_rows_overlapping": 0,
+      "examples": []
+    },
+    "extracted_30s_window_overlap_E_with_train_val_dev": {
+      "overlap_pairs": 0,
+      "test_rows_overlapping": 0,
+      "ref_rows_overlapping": 0,
+      "examples": []
+    },
+    "parent_120s_trace_overlap_with_train_val_dev": {
+      "overlap_pairs": 67,
+      "test_rows_overlapping": 67,
+      "ref_rows_overlapping": 67,
+      "examples": [
+        {
+          "station_id": "CL.MALA",
+          "test_record_id": "bucket0$927,:3,:12000",
+          "test_event_id": "crlbd2018vzca",
+          "ref_record_id": "bucket1$470,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 9.11
+        },
+        {
+          "station_id": "CL.ROD3",
+          "test_record_id": "bucket0$929,:3,:12000",
+          "test_event_id": "crlbd2018vzca",
+          "ref_record_id": "bucket0$940,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 9.19
+        },
+        {
+          "station_id": "CL.ROD3",
+          "test_record_id": "bucket214$196,:3,:12000",
+          "test_event_id": "crlbd2024agfo",
+          "ref_record_id": "bucket214$190,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 1.45
+        },
+        {
+          "station_id": "HL.RLS",
+          "test_record_id": "bucket76$75,:3,:12000",
+          "test_event_id": "crlbd2021bwdq",
+          "ref_record_id": "bucket77$828,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 6.25
+        },
+        {
+          "station_id": "HL.RLS",
+          "test_record_id": "bucket173$75,:3,:12000",
+          "test_event_id": "crlbd2023mrzu",
+          "ref_record_id": "bucket178$395,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 0.25
+        },
+        {
+          "station_id": "CL.PYRG",
+          "test_record_id": "bucket1$376,:3,:12000",
+          "test_event_id": "crlbd2018uecn",
+          "ref_record_id": "bucket0$713,:3,:12000",
+          "ref_role": "dev_audit",
+          "overlap_s": 1.64
+        },
+        {
+          "station_id": "CL.PYRG",
+          "test_record_id": "bucket49$651,:3,:12000",
+          "test_event_id": "crlbd2020dwep",
+          "ref_record_id": "bucket48$650,:3,:12000",
+          "ref_role": "dev_select",
+          "overlap_s": 6.38
+        },
+        {
+          "station_id": "CL.PYRG",
+          "test_record_id": "bucket121$794,:3,:12000",
+          "test_event_id": "crlbd2021onlm",
+          "ref_record_id": "bucket122$742,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 0.2
+        },
+        {
+          "station_id": "CL.PYRG",
+          "test_record_id": "bucket134$645,:3,:12000",
+          "test_event_id": "crlbd2022lrzi",
+          "ref_record_id": "bucket134$665,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 7.01
+        },
+        {
+          "station_id": "CL.TEME",
+          "test_record_id": "bucket110$27,:3,:12000",
+          "test_event_id": "crlbd2021ivrr",
+          "ref_record_id": "bucket110$22,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 1.87
+        }
+      ]
+    },
+    "parent_120s_trace_overlap_with_all_nontest": {
+      "overlap_pairs": 86,
+      "test_rows_overlapping": 86,
+      "ref_rows_overlapping": 86,
+      "examples": [
+        {
+          "station_id": "CL.AGRP",
+          "test_record_id": "bucket49$650,:3,:12000",
+          "test_event_id": "crlbd2020dwep",
+          "ref_record_id": "bucket57$41,:3,:12000",
+          "ref_role": "reserved_station",
+          "overlap_s": 4.87
+        },
+        {
+          "station_id": "CL.AGRP",
+          "test_record_id": "bucket77$3,:3,:12000",
+          "test_event_id": "crlbd2021fnfp",
+          "ref_record_id": "bucket68$284,:3,:12000",
+          "ref_role": "reserved_station",
+          "overlap_s": 1.44
+        },
+        {
+          "station_id": "CL.AGRP",
+          "test_record_id": "bucket69$928,:3,:12000",
+          "test_event_id": "crlbd2021zpsb",
+          "ref_record_id": "bucket70$34,:3,:12000",
+          "ref_role": "reserved_station",
+          "overlap_s": 6.74
+        },
+        {
+          "station_id": "CL.AGRP",
+          "test_record_id": "bucket84$337,:3,:12000",
+          "test_event_id": "crlbd2021evke",
+          "ref_record_id": "bucket85$675,:3,:12000",
+          "ref_role": "reserved_station",
+          "overlap_s": 14.13
+        },
+        {
+          "station_id": "CL.AGRP",
+          "test_record_id": "bucket134$644,:3,:12000",
+          "test_event_id": "crlbd2022lrzi",
+          "ref_record_id": "bucket134$662,:3,:12000",
+          "ref_role": "reserved_station",
+          "overlap_s": 1.9
+        },
+        {
+          "station_id": "CL.AGRP",
+          "test_record_id": "bucket172$942,:3,:12000",
+          "test_event_id": "crlbd2023ujfq",
+          "ref_record_id": "bucket174$2,:3,:12000",
+          "ref_role": "reserved_station",
+          "overlap_s": 3.53
+        },
+        {
+          "station_id": "CL.MALA",
+          "test_record_id": "bucket0$927,:3,:12000",
+          "test_event_id": "crlbd2018vzca",
+          "ref_record_id": "bucket1$470,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 9.11
+        },
+        {
+          "station_id": "CL.ROD3",
+          "test_record_id": "bucket0$929,:3,:12000",
+          "test_event_id": "crlbd2018vzca",
+          "ref_record_id": "bucket0$940,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 9.19
+        },
+        {
+          "station_id": "CL.ROD3",
+          "test_record_id": "bucket214$196,:3,:12000",
+          "test_event_id": "crlbd2024agfo",
+          "ref_record_id": "bucket214$190,:3,:12000",
+          "ref_role": "train",
+          "overlap_s": 1.45
+        },
+        {
+          "station_id": "HL.KLV",
+          "test_record_id": "bucket1$469,:3,:12000",
+          "test_event_id": "crlbd2018vzca",
+          "ref_record_id": "bucket1$471,:3,:12000",
+          "ref_role": "reserved_station",
+          "overlap_s": 5.45
+        }
+      ]
+    }
+  },
+  "manifest_path": "out/window_manifest.parquet",
+  "manifest_sha256": "ebc5174d4f8640754a6b4a5472349fa684d50e63084dc68a4e14b59bb6fcecd3",
+  "elapsed_s": 32.49
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "crlbd-official-test-inference-receipt/1.0",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "amp": false,
+  "tf32": false,
+  "records": 67727,
+  "windows_total": 135454,
+  "tcn_models_count": 18,
+  "phasenet_models_count": 12,
+  "total_frozen_checkpoints": 30,
+  "tcn_zip_sha256": "ad49093396edfbc968bc64b6742aed743b6f381c6807accb5b52630545420a8c",
+  "seislm_model_sha256": "327b726ed779bab9284dc6a9023d36fa1822a07c6a0a33ed6b25953f17599ce6",
+  "phasenet_verified": {
+    "Static_A_20261106": {
+      "epoch": 10,
+      "source_pt_sha256": "c78f66a432ad08681d48df7df44d7e7e89a68ba1b34d3aa61576930b721d4754",
+      "state_hash": "c924e9230f78b184576b8c84268ac673e5c1a9cbd86f87e4ef26d361e30642e9"
+    },
+    "Static_A_20261107": {
+      "epoch": 16,
+      "source_pt_sha256": "453761485241d741e36741c6239f68a97962efe174f38ce187b5dc95bcc16e35",
+      "state_hash": "eea590ea5ec8d3b400e9390024393a9177a80f4e0fdd034fba9b4b4510a2b0a0"
+    },
+    "Static_A_20261108": {
+      "epoch": 13,
+      "source_pt_sha256": "e28d36c1e715ab6a4a5877ffb9747d75edb578d345520b599cdde50c063d4744",
+      "state_hash": "b8bb16e59c54b66ec22caec4e7f92ed33323edd2e9d1f64ac4dfb39ed19e7443"
+    },
+    "Static_B_20261106": {
+      "epoch": 15,
+      "source_pt_sha256": "8e532d2748804d609482e2d06ec2f12bdba116c4316030e151a2a337fb39eee3",
+      "state_hash": "c081d944219f98d6d525e6cfe06b349d6f3b3257eae356b86a74e026b84d7264"
+    },
+    "Static_B_20261107": {
+      "epoch": 6,
+      "source_pt_sha256": "5154c8b5f97b3c8168d033782bc0885d3a1a6940cf32d7e1651ca634732d1c81",
+      "state_hash": "8fd1509c371224eed8ab0f2a84892bd617ff33e11959b7ffcfbe372ca6fb2dbb"
+    },
+    "Static_B_20261108": {
+      "epoch": 15,
+      "source_pt_sha256": "93362f9508732e39cbc099407504f08390b22fb9797db05df86ba076b7bdc73e",
+      "state_hash": "62273f3c8b4c733661ba4c4fee8d00efbab4f9f2fc68bb33be54ad62616525f3"
+    },
+    "Dynamic_A_20261106": {
+      "epoch": 40,
+      "source_pt_sha256": "5c1431854ddf70381debd228c952a05852859882990ee7db508cff2e98ae1461",
+      "state_hash": "94d0979d5e6cf125563f04b456beaacee9bb54c97b3ddda5f83d5851234d0b50"
+    },
+    "Dynamic_A_20261107": {
+      "epoch": 34,
+      "source_pt_sha256": "f2e2c8499cdf78016b402e8e00a2a1d382e9dfde9bfa4d620760d3a7bce70462",
+      "state_hash": "787a93cfd22791e53c11c94b4b56a8bd750ea755c40ef27a473c810a9b3e36c3"
+    },
+    "Dynamic_A_20261108": {
+      "epoch": 40,
+      "source_pt_sha256": "bb300843cc02b37e2b6372c2a94a1fd2683493337668af2acaae1d6b8d6f0456",
+      "state_hash": "6005c5ac60861b3e095b9f2641a7ce64c62d79af0f7f749c6cfe1d6600955cdf"
+    },
+    "Dynamic_B_20261106": {
+      "epoch": 38,
+      "source_pt_sha256": "e7607ba662587a2a265518fec110cc8b06d64272dc33334e0aeeb1180084320d",
+      "state_hash": "6c10c7c05d3e2f6fe254841e65877c3251a695abb5dcaf6ecc71877385b46fb8"
+    },
+    "Dynamic_B_20261107": {
+      "epoch": 38,
+      "source_pt_sha256": "f843bdd89f9ee5b2435567380c678bf2217fb05abbb9beca3bcaa9c0d69f8d64",
+      "state_hash": "150066cfc375248124fcffd0b2359e8a449110dd595d6db21deddeaa3687bd05"
+    },
+    "Dynamic_B_20261108": {
+      "epoch": 19,
+      "source_pt_sha256": "fc3fa38d40ec1f2da7e5bbf9593d091b6f01abec39a5d7d3f99744202918865e",
+      "state_hash": "3cae61b5681bb253e9bfdceb30015ffc7f3bdbfb270c38979e81142254609be9"
+    }
+  },
+  "max_c_fp16_abs_err": 0.021514892578125,
+  "max_z_fp16_abs_err": 0.001953125,
+  "prediction_columns_count": 84,
+  "window_predictions_path": "window_predictions.parquet",
+  "window_predictions_bytes": 12933989,
+  "window_predictions_sha256": "1111d3c44b7ac908a8a7e7075fb595c8cef6c44412d10c97bb874a28ba9331f8",
+  "elapsed_s": 1746.04
+}

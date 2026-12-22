@@ -1,6 +1,6 @@
 # Supplementary Information (Online Resources 1–5)
 
-**Manuscript:** *How evaluation window placement affects the ranking of training strategies for P-wave picking*
+**Manuscript:** *Effects of evaluation-window placement on MAE rankings of training strategies for P-wave picking*
 **Journal:** *Earth Science Informatics* (Springer Nature)
 
 The five resources follow the analyses in the article. The folders `Tables/OR1` through `Tables/OR5` contain the estimates and interval endpoints. We calculated differences before rounding.
@@ -33,7 +33,7 @@ We used the public v1.0.1 release of the Corinth Rift Laboratory Benchmark Datas
 
 Each 120 s record holds 12,000 samples per component at 100 Hz in digital counts (HH, EH and HN channels). We retained the original vertical-first channel order. The 224,573 records cover 13,918 earthquakes, 8 networks and 128 stations. More than 99% are within 100 km hypocentral distance. The reference P picks lie between 50 and 70 s.
 
-The published release assigns whole earthquakes to official training (134,100 records; 8,350 earthquakes), development (22,746 records; 1,392 earthquakes), and test (67,727 records; 4,176 earthquakes) partitions. All 67,727 official test records remained untouched. To reserve an independent station subset for future benchmarking, each network–station code was hashed deterministically. Stations whose leading 64-bit integer digest was divisible by five were reserved. This filter removed 38,179 training records and 6,461 development records. The remaining archive contains 95,921 training records (8,350 earthquakes, 91 stations) and 16,285 development records (1,392 earthquakes, 87 stations), totaling 112,206 records across 9,742 earthquakes and 98 stations.
+The published release assigns whole earthquakes to official training (134,100 records; 8,350 earthquakes), development (22,746 records; 1,392 earthquakes), and test (67,727 records; 4,176 earthquakes) partitions. All 67,727 official test records were excluded from training, validation, and model design and evaluated once without retraining or adjustment using the 30 fixed primary checkpoints (Table 3b). To reserve an independent station subset for future benchmarking, each network–station code was hashed deterministically. Stations whose leading 64-bit integer digest was divisible by five were reserved. This filter removed 38,179 training records and 6,461 development records. The remaining archive contains 95,921 training records (8,350 earthquakes, 91 stations) and 16,285 development records (1,392 earthquakes, 87 stations), totaling 112,206 records across 9,742 earthquakes and 98 stations.
 
 Sorting the 1,392 remaining development earthquakes by a deterministic identifier hash split them evenly. The first 696 earthquakes supply 8,306 validation records (82 stations) for checkpoint selection. The other 696 supply 7,979 held-out evaluation records (77 stations). Earthquakes are disjoint across subsets, whereas stations overlap: training shares 77 stations with validation and 74 with held-out evaluation, and validation shares 72 with held-out evaluation.
 
@@ -52,7 +52,7 @@ All 7,979 held-out CRLBD records (696 earthquakes, 77 stations) pair 1-to-1 betw
 
 ## 3. California: 2025 California Earthquake Event Dataset (CEED)
 
-We used the January–December 2025 subset of the California Earthquake Event Dataset (Zhu et al. 2025). AI4EPS compiled the release from the Northern California Earthquake Data Center (DOI 10.7932/NCEDC) and Southern California Earthquake Data Center (DOI 10.7909/C3WD3xH1). The upstream Hugging Face archive changed after download, and its historical revision endpoint returned HTTP 404 when queried. Provenance therefore relies on the two regional archives and saved event metadata. Catalog events are indexed by data center and identifier, so regional aliases can contribute two catalog events.
+We used the January–December 2025 subset of the California Earthquake Event Dataset (Zhu et al. 2025). AI4EPS compiled the release from the Northern California Earthquake Data Center (DOI 10.7932/NCEDC) and Southern California Earthquake Data Center (DOI 10.7909/C3WD3xH1). The 2025 subset was downloaded from Hugging Face (`AI4EPS/CEED`), and provenance records both the Hugging Face dataset release and the two contributing regional earthquake data centers. Catalog events are indexed by data center and identifier, so regional aliases can contribute two catalog events.
 
 All 72,144 records carry `manual` evaluation mode across 20 networks and 1,157 stations. NCEDC contributes 36,798 records (9,463 catalog events), and SCEDC contributes 35,346 records (9,719 catalog events). Each 122.88 s record (12,288 samples at 100 Hz) provides calibrated ground velocity ($\mu\text{m s}^{-1}$; 64,341 records) or ground acceleration ($\mu\text{m s}^{-2}$; 7,803 records). Traces retain upstream ZNE or borehole Z12 horizontal orientations. Arrival eligibility uses `p_phase_time` minus `begin_time`, since rounded `p_phase_index` can differ by up to 5 ms.
 
@@ -136,7 +136,6 @@ All accompanying tabular files use UTF-8 encoding with blank cells marking non-a
 - `restricted_bins.csv` and `fixed_windows.csv`: 12-bin CRLBD sample bounds and single- versus dual-window pair counts.
 - `ceed_starts.csv` and `pnsn_units.csv`: California candidate-start funnels and Pacific Northwest unit-screening counts.
 - `br_catalog.csv`, `br_strata.csv`, `br_positions.csv`, and `br_support.csv`: BR distance screening, dense-shift strata allocations, 19 target offsets, and fixed-versus-dense support cross-tabulations.
-
 
 ---
 
@@ -284,7 +283,6 @@ Accompanying UTF-8 tables document all model and runtime metadata:
 - `software.csv` and `figure_environment.csv`: software and figure preparation for the original analyses.
 - `checkpoint_selection.csv`, `TCN_expanded_validation_selection.csv`, `TCN_40ep_checkpoint_selection.csv`, `TCN_40ep_validation_curves.csv`, `E5_checkpoint_selection.csv`, `E5_validation_curves.csv` and `E5_epoch_exposure_statistics.csv`: retained epochs, full 40-epoch validation curves, validation errors and crop counts.
 
-
 ---
 
 
@@ -320,13 +318,12 @@ For crossed resampling, let $u_e$ and $v_s$ be independent Poisson(1) counts for
 
 **Fixed base weights (unified primary schedule).** We formed $a_i = w_i u_e v_s$ and divided by the sum of $a_i$ over the sample. We defined the sample and calculated $R_e$ and $W_{er}$ before drawing counts. A conditional comparison starts with weights for its own subset; an additive contribution uses the full-panel denominator. For standardized estimates we normalized the draw weights within each supported bin before applying the target shares. A valid draw supplies positive mass for every required denominator and a finite contrast (for $p^*$, draws that fail to cross in $[0, 1]$ are mapped to $>100\%$ or $<0\%$ in the unconditional intervals of Table 5 and Online Resource 4). We kept the valid draws without replacing empty draws and interpolated linearly between ordered values for percentile limits.
 
-**Historical within-earthquake normalization (archived for provenance).** Earlier US transfer scripts (`E7_phasenet_external_bootstrap.csv`, `E8_ablation_bootstrap.csv`, `E3_multithreshold_bootstrap.csv`) counted each represented record once weighted by its station multiplier, assigning window mass $u_e v_s/(D_e W_{er})$ where $D_e$ sums those counts within earthquake $e$. All primary tables and figures in this revision (Table 4, all seven rows of Fig. 3b, Tables S3.2–S3.3, and Table S5.7) have been recomputed from saved window-level predictions onto the unified 10,000-draw fixed-base-weight schedule so that every network and row shares one consistent rule.
+**Unified schedule across all main and supplementary tables.** All reported intervals in the main manuscript and Online Resources 3–5 (Tables 3–5, Figs. 3–6, Tables S3.1–S3.3, Table S4.3, Tables S5.2–S5.3, Tables S5.5–S5.7, BR 19-position curves and overlapping pairs in Fig. S2, BR 6-bin position summaries, and the matched-session CZ BR conditional interior check) use the unified 10,000-draw fixed-base-weight crossed schedule so that every network, model, and sensitivity table shares one consistent resampling rule.
 
 **Reading the intervals.** The 95% limits are pointwise percentiles, conditional on the fitted checkpoints. Holm adjustment applies to the test probabilities. The principal schedules are as follows:
 
-- **Unified 10,000 crossed draws with fixed base weights.** The 126 tests, CRLBD contrasts in Sections 4.1–4.2 and Tables S3.1–S3.2, all rows of Table 4, all seven rows of Fig. 3b, Fig. 4a, Tables S3.2, S3.3 and S5.7, BR distance–SNR groups, reweighting (including unconditional $p^*$ intervals), station omissions, and the BR matched-detection-rate curves and discrete pairs (Fig. 6c; Table S5.5c). The canonical PCG64 seeds are 2026121701 (CRLBD), 2026121702 (BR), 2026121703 (CEED) and 2026121704 (PNSN). Each within-station interval uses earthquake counts alone.
-- **Retained legacy series.** The BR marginal-geometry intervals (Table S5.2), 14-threshold fixed-$\tau$ Table S5.5a–b bootstrap (`BR_threshold_intervals.csv`), overlapping-pair BR intervals (Table S4.3) and Fig. S2 retain the original 2,000 crossed draws with fixed base weights (`br_14threshold_10k_crossed.csv` additionally provides the 10,000-draw fixed-$\tau$ series on BR). The six BR C position intervals use PCG64 seeds 2026121306–2026121311.
-- **Earlier CRLBD series.** `old_vs_crossed_intervals.csv` pairs the historical and current limits. `older_E5_event_paired_intervals.csv` and `older_E8_event_paired_intervals.csv` retain 5,000-draw earthquake-only results at 95% and 97.5%. The historical geometry and threshold summaries in Online Resource 5 identify their original levels. The 10,000-draw CRLBD comparisons use the same earthquake and station counts for the two evaluation windows.
+- **Unified 10,000 crossed draws with fixed base weights.** All active main-text and supplementary interval tables use canonical PCG64 seeds 2026121701 (CRLBD), 2026121702 (BR), 2026121703 (CEED), and 2026121704 (PNSN), covering the 126-test Holm family, CRLBD development and official-test contrasts (Tables 3a–b, S3.1–S3.2), external contrasts (Table 4, Fig. 3b, Tables S3.2–S3.3, S5.7), BR distance–SNR groups (Fig. S1), reweighting and unconditional $p^*$ intervals (Table 5), station omissions (Fig. 5c), BR 19-position curves and overlapping pairs (Table S4.3, Fig. S2), BR 6-bin position summaries (`br_6bin_positions_unified_10k.csv`), marginal-geometry decompositions (Tables S5.2–S5.3), 14-threshold and matched-detection PhaseNet curves across all five panels (Tables S5.5–S5.6), and the matched-session CZ BR conditional interior check (`cz_match_br_interior_unified_10k.csv`). Each within-station interval uses 10,000 earthquake-only Poisson draws. The 10,000-draw CRLBD comparisons share identical earthquake and station counts across paired evaluation windows.
+- **Archived provenance files.** Historical comparison files (`old_vs_crossed_intervals.csv`, `older_E5_event_paired_intervals.csv`, `older_E8_event_paired_intervals.csv`) remain in the table directory for provenance only alongside the unified 10,000-draw outputs.
 
 **Endpoint and coverage checks.**
 
@@ -360,13 +357,13 @@ All 7,979 held-out CRLBD records (696 earthquakes, 77 stations) pair 1-to-1 acro
 
 ## 5. Complete static and dynamic PhaseNet external contrasts
 
-We searched samples 7–2,993 and, separately, all 3,001 samples (Table S3.2). The largest change in the strategy contrast was 0.0022 s for dynamic PhaseNet on the fixed BR grid. Static B had lower MAE in each seed in CEED (−0.476, −0.662, −0.515 s) and PNSN (−0.366, −0.540, −0.457 s). In CEED, Q95 fell from 10.340 to 5.898 s and the forced 0.5 s hit rate rose from 78.29% to 88.94%. Errors over 5 s fell from 8.95% to 5.44%.
+We searched samples 7–2,993 and, separately, all 3,001 samples (Table S3.2). The largest change in the strategy contrast was 0.0022 s for dynamic PhaseNet on the fixed BR grid. Static B had lower MAE in each seed in CEED (−0.476, −0.662, −0.515 s) and PNSN (−0.366, −0.540, −0.457 s). In CEED, pooled $w_i/3$ Q95 fell from 10.347 to 5.870 s and the forced 0.5 s hit rate rose from 78.29% to 88.94%. Errors over 5 s fell from 8.95% to 5.44%.
 
-In PNSN, Q95 fell from 8.500 to 5.023 s and the hit rate rose from 78.30% to 86.99%. Errors over 5 s fell from 8.91% to 4.98%. The US static PhaseNet series averages the three seed-specific quantiles. The reweighted distributions in Online Resource 4 pool errors with weight $w'_i/3$ before taking quantiles.
+In PNSN, pooled $w_i/3$ Q95 fell from 8.490 to 4.950 s and the hit rate rose from 78.30% to 86.99%. Errors over 5 s fell from 8.91% to 4.98%. All forced-pick quantiles across Online Resources 3 and 4 pool three-seed errors at weight $w_i/3$ (or reweighted $w'_i/3$), and thresholded conditional quantiles pool detected-window errors at equal-seed normalized weights $w_i/(3 D_k)$ (`e7_us_static_phasenet_pooled_quantiles.csv`).
 
 Dynamic cropping lowered MAE for both strategies on CRLBD, CEED and PNSN. The difference narrowed from −0.551 to −0.395 s in CEED and from −0.454 to −0.334 s in PNSN. In BR it widened from +2.260 to +3.214 s on the fixed grid and from +0.715 to +1.662 s on the dense grid.
 
-With static crops, B lowered MAE at both edges in CEED and PNSN. Interior MAE rose by 0.169 and 0.072 s, respectively (Table S3.3). In the four interior bins, in order of increasing arrival time, the differences were +0.466, +0.349, +0.250 and +0.069 s in CEED. In PNSN they were −0.150, +0.027, +0.205 and +0.076 s. At the leading edge, Q95 rose from 23.41 to 27.21 s in CEED and from 21.76 to 27.84 s in PNSN. At $\tau = 0.30$, B increased detection, unconditional success and conditional hit rate in both networks and reduced conditional MAE (Table S3.4).
+With static crops, B lowered MAE at both edges in CEED and PNSN. Interior MAE rose by 0.169 and 0.072 s, respectively (Table S3.3). In the four interior bins, in order of increasing arrival time, the differences were +0.466, +0.349, +0.250 and +0.069 s in CEED. In PNSN they were −0.150, +0.027, +0.205 and +0.076 s. At the leading edge, pooled $w_i/3$ Q95 rose from 23.77 to 27.53 s in CEED and from 21.47 to 27.80 s in PNSN. At $\tau = 0.30$, B increased detection, unconditional success and conditional hit rate in both networks and reduced conditional MAE (Table S3.4).
 
 ### Table S3.2 Static and dynamic PhaseNet forced-pick MAE across all six panels (s)
 
@@ -407,11 +404,11 @@ With static crops, B lowered MAE at both edges in CEED and PNSN. Interior MAE ro
 | CEED (141,842) | Detection rate (%) | 75.87 | 88.37 | +12.50 pp |
 | CEED (141,842) | Unconditional success $\le 0.5\text{ s}$ (%) | 70.51 | 83.74 | +13.22 pp |
 | CEED (141,842) | Conditional hit $\le 0.5\text{ s}$ (%) | 92.94 | 94.75 | +1.82 pp |
-| CEED (141,842) | Conditional MAE / MedAE / Q95 (s) | 0.479 / 0.040 / 1.382 | 0.441 / 0.034 / 0.629 | −0.038 / −0.006 / −0.753 |
+| CEED (141,842) | Conditional MAE / MedAE / Q95 (s) | 0.479 / 0.040 / 1.430 | 0.441 / 0.032 / 0.610 | −0.038 / −0.008 / −0.820 |
 | PNSN (71,508) | Detection rate (%) | 76.20 | 85.95 | +9.75 pp |
 | PNSN (71,508) | Unconditional success $\le 0.5\text{ s}$ (%) | 70.84 | 80.83 | +9.99 pp |
 | PNSN (71,508) | Conditional hit $\le 0.5\text{ s}$ (%) | 92.96 | 94.04 | +1.08 pp |
-| PNSN (71,508) | Conditional MAE / MedAE / Q95 (s) | 0.433 / 0.050 / 1.203 | 0.429 / 0.043 / 0.927 | −0.004 / −0.007 / −0.277 |
+| PNSN (71,508) | Conditional MAE / MedAE / Q95 (s) | 0.433 / 0.050 / 1.190 | 0.429 / 0.040 / 0.890 | −0.004 / −0.010 / −0.300 |
 
 ## 6. Error decomposition above 1 s
 
@@ -422,10 +419,9 @@ For 40-epoch CZ on expanded CRLBD windows, the change in $\max(x-1,0)$ was −0.
 - `unified_table4_primary_10k.csv`, `unified_table_s3_2_10k.csv` and `unified_table_s3_3_10k.csv`: unified 10,000-draw fixed-base-weight crossed intervals for Table 4, Fig. 3b (primary rows), Table S3.2 (external rows) and Table S3.3.
 - `paired.csv`, `by_seed.csv` and `holm_126_family.csv`: raw errors, counts, tail measures, contributions and the complete multiplicity analysis. `check.json` gives the original checksums.
 - `crossed_results.csv`, `Table_S3_2_CRLBD_crossed.csv`, `per_seed_and_pooled_points.csv` and `old_vs_crossed_intervals.csv`: current CRLBD estimates and earlier intervals. The ablation labels `ablation_H_R` and `ablation_H_E` in the data correspond to $\delta_{\text{time}}$ for the restricted and expanded rules when time channels are removed.
-- `E10_all_subsets_summary.csv` and `E10_full_record_additive_decomposition.csv`: matched comparisons and shares. `E7_phasenet_external_summary.csv` and `E7_phasenet_external_bootstrap.csv` retain the historical within-earthquake-normalized external static PhaseNet series. Online Resource 5 contains the joint static and dynamic estimates.
+- `E10_all_subsets_summary.csv` and `E10_full_record_additive_decomposition.csv`: matched comparisons and shares. `e7_us_static_phasenet_pooled_quantiles.csv` and `br_6bin_positions_unified_10k.csv` provide unified pooled-$w_i/3$ U.S. static PhaseNet quantiles and canonical 10,000-draw BR 6-bin position intervals. Online Resource 5 contains the joint static and dynamic estimates.
 - `pooled_results.csv`, `position_results.csv`, `seed_results.csv`, `BR_C_position_seeds.csv` and `BR_arm_intervals.csv`: original timing estimates by position and seed.
 - `alternative_intervals.csv`, `CEED_endpoint_check.csv` and `simulation_checks.csv`: alternative methods, the 100,000-draw check and coverage simulations.
-
 
 ---
 
@@ -525,7 +521,7 @@ We sorted absolute errors and took the first values at cumulative weights 0.50 a
 
 ## 4. BR 19-position dense shifts and overlapping-window consistency
 
-We recropped 1,986 BR records at 19 targets (37,715 windows, 961 earthquakes). For CZ, at 1 and 2 s the MAE rose from 13.997 to 18.207 s, a conditional difference of +4.210 s [+1.539, +6.612]. At interior targets (3–26.5 s) it rose from 6.844 to 9.239 s, a difference of +2.395 s [+1.692, +3.134]. At trailing targets (27–29.5 s) it fell from 8.051 to 4.386 s, a difference of −3.665 s [−5.283, −1.585]. Intervals use the original 2,000 crossed draws.
+We recropped 1,986 BR records at 19 targets (37,715 windows, 961 earthquakes). For CZ, at 1 and 2 s the MAE rose from 13.997 to 18.207 s, a conditional difference of +4.210 s [+1.529, +6.611]. At interior targets (3–26.5 s) it rose from 6.844 to 9.239 s, a difference of +2.395 s [+1.674, +3.115]. At trailing targets (27–29.5 s) it fell from 8.051 to 4.386 s, a difference of −3.665 s [−5.239, −1.517]. Intervals use the unified 10,000 crossed draws (`br_dense_groups_10k.csv`).
 
 Conventional C repeats this profile (`+1.622`, `+2.071`, and `-3.646 s`). Mean signed errors for Strategy B (`CZ40`) show late-window pull. Bias reaches `+18.990 s` at 1.0 s (mean pick `19.990 s`) and `-4.429 s` at 29.5 s (mean pick `25.071 s`). At 20.0 s, signed bias is `-0.188 s` despite `5.898 s` MAE.
 
@@ -539,14 +535,14 @@ For the models in Table S4.3, the average drift fell under B in CEED and rose in
 | CEED 15 s (70,562 / 19,073) | C (40 epochs) | 3.122 | 2.703 | −0.420 [−0.554, −0.327] |
 | CEED 15 s (70,562 / 19,073) | Static PhaseNet | 2.627 | 1.391 | −1.236 [−1.377, −1.146] |
 | CEED 15 s (70,562 / 19,073) | Dynamic PhaseNet | 2.249 | 1.264 | −0.986 [−1.132, −0.888] |
-| BR 15 s (5,792 / 1,292) | CZ (40 epochs) | 11.448 | 12.920 | +1.472 [+0.775, +2.123] |
-| BR 15 s (5,792 / 1,292) | C (40 epochs) | 10.038 | 11.812 | +1.774 [+1.217, +2.375] |
-| BR 15 s (5,792 / 1,292) | Static PhaseNet | 12.716 | 13.056 | +0.340 [−0.040, +0.746] |
-| BR 15 s (5,792 / 1,292) | Dynamic PhaseNet | 12.827 | 13.797 | +0.971 [+0.417, +1.599] |
-| BR dense (35,729 / 961) | Static PhaseNet | 9.436 | 9.578 | +0.142 [−0.209, +0.501] |
-| BR dense (35,729 / 961) | Dynamic PhaseNet | 9.186 | 10.004 | +0.818 [+0.549, +1.119] |
+| BR 15 s (5,792 / 1,292) | CZ (40 epochs) | 11.448 | 12.920 | +1.472 [+0.825, +2.133] |
+| BR 15 s (5,792 / 1,292) | C (40 epochs) | 10.038 | 11.812 | +1.774 [+1.210, +2.362] |
+| BR 15 s (5,792 / 1,292) | Static PhaseNet | 12.716 | 13.056 | +0.340 [−0.041, +0.734] |
+| BR 15 s (5,792 / 1,292) | Dynamic PhaseNet | 12.827 | 13.797 | +0.971 [+0.396, +1.621] |
+| BR dense (35,729 / 961) | Static PhaseNet | 9.436 | 9.578 | +0.142 [−0.204, +0.498] |
+| BR dense (35,729 / 961) | Dynamic PhaseNet | 9.186 | 10.004 | +0.818 [+0.562, +1.109] |
 
-*Note.* Limits are pointwise 95% crossed intervals (10,000 draws for CEED; 2,000 for BR). PhaseNet uses samples 7–2,993. CEED CZ uses renormalized weights for the complete pairs. Rebuilding event weights on the paired sample changes the contrast by −0.616 ms.
+*Note.* Limits are pointwise 95% crossed intervals (10,000 draws across all panels; `br_overlapping_pairs_10k.csv`). PhaseNet uses samples 7–2,993. CEED CZ uses renormalized weights for the complete pairs. Rebuilding event weights on the paired sample changes the contrast by −0.616 ms.
 
 ## 5. Thirteen-station BR LOSO stability, individual stations, and `BR.ITTB` omission
 
@@ -591,7 +587,7 @@ The individual-station estimates use equal weights for earthquakes at a site and
 ## 6. Supplementary figure descriptions
 
 - **Fig. S1** compares nine BR interior groups for 40-epoch CZ (10,000 crossed draws).
-- **Fig. S2** shows 40-epoch CZ timing and drift. Panel a uses 2,000 BR draws. Panel b gives signed means. Panel c compares the 15 s pairs in CEED and BR. Table S4.3 adds PhaseNet.
+- **Fig. S2** shows 40-epoch CZ timing and drift. Panel a uses 10,000 BR draws. Panel b gives signed means. Panel c compares the 15 s pairs in CEED and BR (10,000 draws each). Table S4.3 adds PhaseNet.
 
 ## 7. Accompanying CSV table directory
 
@@ -604,7 +600,6 @@ Accompanying UTF-8 files archive all external benchmarks, reweighting tables, an
 - `E9_ranking_transition_boundaries.csv`, `E9_bootstrap_transition_intervals.csv`, `E9_predefined_weighting_scenarios.csv` and `E9_ternary_grid_results.csv`: transition weights, historical conditional interval denominators, schedules and the three-weight grid.
 - `static_weighting_schedules.csv`, `midpoint_and_fixed_bins.csv` and `static_individual_stations.csv`: the additional static PhaseNet results. `static_dense_loso.csv` contains the 13 omissions under both weight conventions and the full sample.
 - `LOSO_312.csv`, `LOSO_936_seed.csv` and `LOSO_sign_changes.csv`: all folds (including both conditional and merged unconditional $p^*$ interval columns), individual seeds and sign changes. Filter by `weighting_mode` before counting. The original E11 files retain the earlier 23 combinations.
-
 
 ---
 
@@ -642,7 +637,7 @@ where $\Delta S = S_B - S_A$ and $\Delta G = G_B - G_A$. On the centisecond grid
 
 On the BR fixed grid the ratio $\Delta S/\Delta M$ was 94.2%–117.9% for the five primary models and 92.7%–117.9% for all 11 rows in Table S5.2. The directional term was about 0.009 s or less. On the dense grid a negative directional term offset part of the radial term. For dynamic PhaseNet the dense-grid ratio was 90.6% and $\Delta G = -0.156$ s. On expanded CRLBD and the two US grids, the additional pairing gain for B exceeded its marginal cost for the primary models. The earlier CEED C fit without time illustrates a different case (Table S5.3).
 
-Prediction position distributions distinguish edge avoidance from constant collapse (Table S5.4). On `BR_fixed`, Strategy A does not collapse near 15 s (`CZ` SD `8.152 s`, mean $|p - 15| = 7.409\text{ s}$). Its central `[10, 20)` share is `28.97%` versus `33.91%` for observed truth. Instead, Strategy A stays inside `[3, 27)` (`98.26%` for `CZ`-A, `99.62%` for `PhaseNet_full`-A, `99.83%` for dynamic PhaseNet-A; trailing $\ge 27\text{ s}$ only `0.76%`, `0.26%`, and `0.11%`). Strategy B places `35.02%` (`CZ`-B), `46.73%` (`PhaseNet_full`-B), and `58.94%` (dynamic PhaseNet-B) of picks at $\ge 27\text{ s}$. For `CZ`, the distance-from-center gap equals `+2.435 s` (`[+1.873, +3.044] s`) and the interior share gap equals `-42.71 pp` (`[-51.26, -35.11] pp`).
+Prediction position distributions distinguish edge avoidance from constant collapse (Table S5.4). On `BR_fixed`, Strategy A does not collapse near 15 s (`CZ` SD `8.152 s`, mean $|p - 15| = 7.409\text{ s}$). Its central `[10, 20)` share is `28.97%` versus `33.91%` for observed truth. Instead, Strategy A stays inside `[3, 27)` (`98.26%` for `CZ`-A, `99.62%` for `PhaseNet_full`-A, `99.83%` for dynamic PhaseNet-A; trailing $\ge 27\text{ s}$ only `0.76%`, `0.26%`, and `0.11%`). Strategy B places `35.02%` (`CZ`-B), `46.73%` (`PhaseNet_full`-B), and `58.94%` (dynamic PhaseNet-B) of picks at $\ge 27\text{ s}$. For `CZ`, the distance-from-center gap equals `+2.435 s` (`[+1.864, +3.037] s`) and the interior share gap equals `-42.71 pp` (`[-51.20, -34.93] pp`).
 
 The original pairs share the waveform, event, station, crop and signal quality. Independent pairing breaks all these links together. A ratio above 100% means that the difference in pairing gain offsets part of the marginal cost. Small MAE differences make this ratio sensitive to its denominator, as for C and Z on the dense grid.
 
@@ -650,41 +645,41 @@ The original pairs share the waveform, event, station, crop and signal quality. 
 
 | Panel and model | $\Delta M$ [95% CI] | $\Delta S$ [95% CI] | $\Delta S_{\text{rad}}$ [95% CI] | $\Delta S_{\text{dir}}$ [95% CI] | $\Delta G$ [95% CI] | $\Delta S / \Delta M$ |
 |---|---|---|---|---|---|---:|
-| `BR_fixed` `CZ` (`CZ40`) | +1.768 [+1.321, +2.302] | +1.726 [+1.351, +2.164] | +1.721 [+1.351, +2.125] | +0.006 [−0.042, +0.069] | −0.042 [−0.304, +0.248] | 97.6% |
-| `BR_fixed` `C` (`C40`) | +1.662 [+1.335, +2.036] | +1.578 [+1.376, +1.818] | +1.576 [+1.373, +1.805] | +0.003 [−0.021, +0.030] | −0.084 [−0.277, +0.092] | 95.0% |
-| `BR_fixed` `Z` (`Z40`) | +1.709 [+1.292, +2.192] | +1.941 [+1.654, +2.301] | +1.936 [+1.659, +2.280] | +0.006 [−0.041, +0.056] | +0.233 [−0.018, +0.491] | 113.6% |
-| `BR_fixed` `CZ_static` | +2.043 [+1.553, +2.579] | +1.939 [+1.599, +2.358] | +1.934 [+1.600, +2.337] | +0.005 [−0.034, +0.051] | −0.104 [−0.435, +0.261] | 94.9% |
-| `BR_fixed` `CZ_match` | +2.050 [+1.583, +2.627] | +1.901 [+1.532, +2.342] | +1.895 [+1.532, +2.312] | +0.006 [−0.039, +0.062] | −0.149 [−0.410, +0.124] | 92.7% |
-| `BR_fixed` `C_no_time` | +1.858 [+1.562, +2.193] | +1.731 [+1.547, +1.962] | +1.726 [+1.553, +1.942] | +0.005 [−0.035, +0.049] | −0.127 [−0.317, +0.077] | 93.2% |
-| `BR_fixed` `CZ_no_time` | +1.611 [+1.096, +2.257] | +1.877 [+1.479, +2.345] | +1.874 [+1.481, +2.324] | +0.004 [−0.031, +0.049] | +0.267 [+0.014, +0.524] | 116.6% |
-| `BR_fixed` `PhaseNet_full` | +2.261 [+1.681, +2.932] | +2.666 [+2.165, +3.321] | +2.658 [+2.164, +3.296] | +0.009 [−0.058, +0.084] | +0.406 [+0.192, +0.633] | 117.9% |
-| `BR_fixed` `PhaseNet_restricted` | +2.260 [+1.681, +2.932] | +2.665 [+2.164, +3.320] | +2.657 [+2.163, +3.294] | +0.009 [−0.058, +0.084] | +0.405 [+0.192, +0.633] | 117.9% |
-| `BR_fixed` `PhaseNet_250` | +2.258 [+1.668, +2.898] | +2.655 [+2.156, +3.307] | +2.646 [+2.157, +3.280] | +0.009 [−0.058, +0.084] | +0.397 [+0.175, +0.628] | 117.6% |
-| `BR_fixed` Dynamic PhaseNet (`restricted`) | +3.214 [+2.573, +3.996] | +3.026 [+2.521, +3.667] | +3.018 [+2.530, +3.633] | +0.008 [−0.062, +0.087] | −0.188 [−0.410, +0.003] | 94.2% |
-| `BR_dense` `CZ` (`CZ40`) | +0.674 [+0.328, +0.977] | +0.846 [+0.775, +0.909] | +1.370 [+1.093, +1.633] | −0.524 [−0.785, −0.219] | +0.173 [−0.125, +0.470] | 125.6% |
-| `BR_dense` `C` (`C40`) | +0.220 [−0.017, +0.469] | +0.908 [+0.847, +0.966] | +1.263 [+1.112, +1.409] | −0.354 [−0.475, −0.216] | +0.688 [+0.462, +0.903] | 413.1% |
-| `BR_dense` `Z` (`Z40`) | +0.368 [−0.002, +0.675] | +0.978 [+0.866, +1.099] | +1.509 [+1.292, +1.752] | −0.531 [−0.660, −0.404] | +0.610 [+0.299, +0.954] | 265.5% |
-| `BR_dense` Dynamic PhaseNet (`restricted`) | +1.662 [+1.213, +2.137] | +1.506 [+1.263, +1.767] | +2.190 [+1.830, +2.570] | −0.684 [−0.814, −0.565] | −0.156 [−0.420, +0.111] | 90.6% |
+| `BR_fixed` `CZ` (`CZ40`) | +1.768 [+1.308, +2.312] | +1.726 [+1.342, +2.156] | +1.721 [+1.343, +2.119] | +0.006 [−0.041, +0.069] | −0.042 [−0.313, +0.246] | 97.6% |
+| `BR_fixed` `C` (`C40`) | +1.662 [+1.325, +2.031] | +1.578 [+1.371, +1.811] | +1.576 [+1.373, +1.798] | +0.003 [−0.020, +0.030] | −0.084 [−0.279, +0.101] | 95.0% |
+| `BR_fixed` `Z` (`Z40`) | +1.709 [+1.255, +2.193] | +1.941 [+1.652, +2.286] | +1.936 [+1.654, +2.265] | +0.006 [−0.039, +0.056] | +0.233 [−0.016, +0.511] | 113.6% |
+| `BR_fixed` `CZ_static` | +2.043 [+1.495, +2.573] | +1.939 [+1.582, +2.344] | +1.934 [+1.586, +2.323] | +0.005 [−0.031, +0.051] | −0.104 [−0.429, +0.287] | 94.9% |
+| `BR_fixed` `CZ_match` | +2.050 [+1.546, +2.608] | +1.901 [+1.521, +2.321] | +1.895 [+1.524, +2.301] | +0.006 [−0.037, +0.060] | −0.149 [−0.411, +0.137] | 92.7% |
+| `BR_fixed` `C_no_time` | +1.858 [+1.548, +2.195] | +1.731 [+1.541, +1.947] | +1.726 [+1.545, +1.926] | +0.005 [−0.033, +0.048] | −0.127 [−0.333, +0.088] | 93.2% |
+| `BR_fixed` `CZ_no_time` | +1.611 [+1.069, +2.237] | +1.877 [+1.471, +2.335] | +1.874 [+1.472, +2.316] | +0.004 [−0.031, +0.051] | +0.267 [+0.005, +0.531] | 116.6% |
+| `BR_fixed` `PhaseNet_full` | +2.261 [+1.631, +2.944] | +2.666 [+2.137, +3.285] | +2.658 [+2.142, +3.270] | +0.009 [−0.058, +0.082] | +0.406 [+0.193, +0.644] | 117.9% |
+| `BR_fixed` `PhaseNet_restricted` | +2.260 [+1.631, +2.944] | +2.665 [+2.136, +3.284] | +2.657 [+2.140, +3.268] | +0.009 [−0.058, +0.082] | +0.405 [+0.193, +0.643] | 117.9% |
+| `BR_fixed` `PhaseNet_250` | +2.258 [+1.638, +2.926] | +2.655 [+2.128, +3.271] | +2.646 [+2.133, +3.253] | +0.009 [−0.058, +0.082] | +0.397 [+0.183, +0.635] | 117.6% |
+| `BR_fixed` Dynamic PhaseNet (`restricted`) | +3.214 [+2.548, +3.987] | +3.026 [+2.506, +3.632] | +3.018 [+2.510, +3.601] | +0.008 [−0.060, +0.087] | −0.188 [−0.413, +0.015] | 94.2% |
+| `BR_dense` `CZ` (`CZ40`) | +0.674 [+0.351, +0.978] | +0.846 [+0.777, +0.915] | +1.370 [+1.078, +1.635] | −0.524 [−0.786, −0.196] | +0.173 [−0.116, +0.456] | 125.6% |
+| `BR_dense` `C` (`C40`) | +0.220 [−0.007, +0.460] | +0.908 [+0.848, +0.965] | +1.263 [+1.107, +1.411] | −0.354 [−0.475, −0.208] | +0.688 [+0.461, +0.897] | 413.1% |
+| `BR_dense` `Z` (`Z40`) | +0.368 [−0.002, +0.691] | +0.978 [+0.864, +1.098] | +1.509 [+1.281, +1.751] | −0.531 [−0.665, −0.396] | +0.610 [+0.280, +0.941] | 265.5% |
+| `BR_dense` Dynamic PhaseNet (`restricted`) | +1.662 [+1.220, +2.138] | +1.506 [+1.263, +1.776] | +2.190 [+1.835, +2.583] | −0.684 [−0.814, −0.566] | −0.156 [−0.415, +0.093] | 90.6% |
 
-*Note.* The intervals use 2,000 crossed draws with fixed base weights. For each draw the marginal risk uses that draw’s weights for picks and references. The dense geometry and decoder series use separate multiplier schedules, giving the same point estimate with slightly different endpoints. Fixed-grid gains for A and B were 2.591 and 2.549 s for CZ, 1.502 and 1.907 s for static PhaseNet, and 1.650 and 1.462 s for dynamic PhaseNet. Dense dynamic gains were 1.800 and 1.644 s. Archived keys `CZ_static` and `CZ_match` denote Full CZ (matched session) and CZ, interior-augmented B (halved edge weight), respectively.
+*Note.* All intervals use the unified 10,000-draw fixed-base-weight crossed schedule (canonical BR seed 2026121702; `br_marginal_geometry_10k.csv`). For each draw, the marginal risk uses that draw's weights for picks and references. Fixed-grid gains for A and B were 2.591 and 2.549 s for CZ, 1.502 and 1.907 s for static PhaseNet, and 1.650 and 1.462 s for dynamic PhaseNet. Dense dynamic gains were 1.800 and 1.644 s. Archived keys `CZ_static` and `CZ_match` denote Full CZ (matched session) and CZ, interior-augmented B (halved edge weight), respectively.
 
 ### Table S5.3 Exact $\Delta M = \Delta S - \Delta G$ decomposition across `CRLBD_B`, `CRLBD_A`, `CEED`, and `PNSN` (s)
 
 | Panel | Model | $\Delta M$ [CI] | $\Delta S$ | $\Delta G$ |
 |---|---|---|---:|---:|
-| `CRLBD_B` | `CZ` / `C` / `Z` | −0.540 [−0.632, −0.456] / −0.630 [−0.719, −0.543] / −0.493 [−0.579, −0.408] | +0.261 / +0.381 / +0.276 | +0.800 / +1.011 / +0.769 |
-| `CRLBD_B` | `CZ_static` / `CZ_match` | −0.562 [−0.652, −0.479] / −0.575 [−0.670, −0.488] | +0.262 / +0.268 | +0.824 / +0.843 |
-| `CRLBD_B` | `C_no_time` / `CZ_no_time` | −0.617 [−0.711, −0.528] / −0.408 [−0.485, −0.334] | +0.397 / +0.246 | +1.014 / +0.653 |
-| `CRLBD_B` | `PhaseNet_full` / `PhaseNet_restricted` / `PhaseNet_250` | −0.498 [−0.571, −0.426] / −0.499 [−0.572, −0.428] / −0.501 [−0.572, −0.429] | +0.319 / +0.320 / +0.322 | +0.817 / +0.819 / +0.823 |
-| `CRLBD_B` | Dynamic PhaseNet (restricted) | −0.506 | +0.317 | +0.823 |
+| `CRLBD_B` | `CZ` / `C` / `Z` | −0.540 [−0.663, −0.415] / −0.630 [−0.780, −0.494] / −0.493 [−0.617, −0.372] | +0.261 / +0.381 / +0.276 | +0.800 / +1.011 / +0.769 |
+| `CRLBD_B` | `CZ_static` / `CZ_match` | −0.562 [−0.692, −0.437] / −0.575 [−0.709, −0.449] | +0.262 / +0.268 | +0.824 / +0.843 |
+| `CRLBD_B` | `C_no_time` / `CZ_no_time` | −0.617 [−0.763, −0.478] / −0.408 [−0.519, −0.303] | +0.397 / +0.246 | +1.014 / +0.653 |
+| `CRLBD_B` | `PhaseNet_full` / `PhaseNet_restricted` / `PhaseNet_250` | −0.498 [−0.613, −0.396] / −0.499 [−0.612, −0.397] / −0.501 [−0.614, −0.400] | +0.319 / +0.320 / +0.322 | +0.817 / +0.819 / +0.823 |
+| `CRLBD_B` | Dynamic PhaseNet (restricted) | −0.506 [−0.622, −0.401] | +0.317 | +0.823 |
 | `CRLBD_A` | `CZ` / `C` / `Z` / `PhaseNet_full` / Dynamic PN | +0.033 / +0.074 / +0.048 / +0.077 / +0.050 | +0.039 / +0.070 / +0.046 / +0.049 / +0.039 | +0.005 / −0.004 / −0.002 / −0.028 / −0.011 |
-| `CEED` | `CZ` / `C` / `Z` | −0.837 [−0.934, −0.781] / −0.138 [−0.209, −0.091] / −0.728 [−0.807, −0.676] | +0.316 / +0.382 / +0.287 | +1.153 / +0.520 / +1.015 |
+| `CEED` | `CZ` / `C` / `Z` | −0.837 [−0.952, −0.720] / −0.138 [−0.218, −0.060] / −0.728 [−0.828, −0.632] | +0.316 / +0.382 / +0.287 | +1.153 / +0.520 / +1.015 |
 | `CEED` | `CZ_static` / `CZ_match` / `CZ_no_time` | −0.805 / −0.792 / −0.601 | +0.328 / +0.311 / +0.264 | +1.133 / +1.103 / +0.864 |
-| `CEED` | Earlier `C_no_time` / Dynamic PhaseNet | +0.4545 [+0.382, +0.512] / −0.395 | +0.457 / +0.403 | +0.002 / +0.798 |
-| `PNSN` | `CZ` / `C` / `Z` | −0.621 [−0.707, −0.545] / −0.367 [−0.459, −0.285] / −0.535 [−0.618, −0.459] | +0.096 / +0.350 / +0.196 | +0.717 / +0.717 / +0.731 |
+| `CEED` | Earlier `C_no_time` / Dynamic PhaseNet | +0.4545 [+0.349, +0.558] / −0.395 [−0.487, −0.301] | +0.457 / +0.403 | +0.002 / +0.798 |
+| `PNSN` | `CZ` / `C` / `Z` | −0.621 [−0.769, −0.504] / −0.367 [−0.513, −0.249] / −0.535 [−0.680, −0.418] | +0.096 / +0.350 / +0.196 | +0.717 / +0.717 / +0.731 |
 | `PNSN` | `CZ_static` / `CZ_match` / `C_no_time` / `CZ_no_time` / Dynamic PN | −0.464 / −0.500 / −0.397 / −0.405 / −0.334 | +0.235 / +0.201 / +0.331 / +0.209 / +0.382 | +0.699 / +0.701 / +0.728 / +0.614 / +0.716 |
 
-*Note.* Intervals in this table concern the MAE differences in the original marginal-risk series. CRLBD used 5,000 paired draws of earthquakes (97.5%); CEED and PNSN used 10,000 crossed draws (95%). The earlier conventional fit without time differs from the one in the matched C session in Table S5.7. The 95% crossed contrasts for both PhaseNet decoders and the matched-session analyses are in `crossed_results.csv` (Online Resource 3). Archived keys `CZ_static` and `CZ_match` denote Full CZ (matched session) and CZ, interior-augmented B (halved edge weight), respectively.
+*Note.* All 95% intervals use the unified 10,000-draw fixed-base-weight crossed schedule (canonical PCG64 seeds 2026121701 for CRLBD, 2026121703 for CEED, and 2026121704 for PNSN; `table_s5_3_unified_10k.csv`). The earlier conventional fit without time differs from the matched C session in Table S5.7. Complete CRLBD contrasts for both PhaseNet decoders and the matched-session analyses appear in `crossed_results.csv` (Online Resource 3). Archived keys `CZ_static` and `CZ_match` denote Full CZ (matched session) and CZ, interior-augmented B (halved edge weight), respectively.
 
 ### Table S5.4 Predicted pick position distributions showing edge avoidance versus constant collapse
 
@@ -711,11 +706,11 @@ The original pairs share the waveform, event, station, crop and signal quality. 
 
 ## 3. Probability thresholds and timing
 
-We read the earliest full-window P maximum and its probability for each window, strategy and seed. We compared the saved single-precision value with each threshold in the same precision. For seed $k$, let $D_k$ be the weight of accepted picks, $U_k$ the weight accepted within 0.5 s and $A_k$ the weighted sum of absolute errors on accepted picks. Detection and unconditional success are the means of $D_k$ and $U_k$. The conditional hit rate is $\sum_k U_k / \sum_k D_k$. Conditional MAE is the mean of the three ratios $A_k/D_k$. This mean requires a detection in every seed. We used the same definition for conditional medians and Q95, averaging the three seed-specific quantiles. All windows contained a reference arrival.
+We read the earliest full-window P maximum and its probability for each window, strategy and seed. We compared the saved single-precision value with each threshold in the same precision. For seed $k$, let $D_k$ be the weight of accepted picks, $U_k$ the weight accepted within 0.5 s and $A_k$ the weighted sum of absolute errors on accepted picks. Detection and unconditional success are the means of $D_k$ and $U_k$. The conditional hit rate is $\sum_k U_k / \sum_k D_k$. Conditional MAE is the mean of the three ratios $A_k/D_k$. This mean requires a detection in every seed. Conditional medians and Q95 pool detected-window errors across seeds at equal-seed normalized weights $w_i / (3 D_k)$ (Table S3.4). All windows contained a reference arrival.
 
-Table S5.5 gives both training regimes at all 14 thresholds on 11,640 BR windows. For static PhaseNet, B gave higher detection and unconditional success, a lower conditional hit rate and higher conditional MAE at each of the 12 thresholds through 0.70. Detection intervals were positive through 0.70 and success intervals through 0.60. The latter interval at 0.60 was [+0.13, +0.83] percentage points. At 0.30 the conditional hit difference was −5.42 [−14.08, +0.03] points. Its intervals at 0.15 and 0.45 were [−10.48, −0.11] and [−23.25, −0.33] points. The conditional MAE intervals included zero at 0.45 [−0.200, +2.894] and 0.70 [−0.263, +10.360] s.
+Table S5.5 gives both training regimes at all 14 thresholds on 11,640 BR windows. For static PhaseNet, B gave higher detection and unconditional success, a lower conditional hit rate and higher conditional MAE at each of the 12 thresholds through 0.70. Under the unified 10,000-draw fixed-base crossed schedule (`br_14threshold_10k_crossed.csv`), detection intervals were positive through 0.70 and unconditional success intervals through 0.60, where the success interval was [+0.13, +0.86] percentage points. At 0.30, the conditional hit difference was −5.42 [−13.97, +0.09] percentage points. Its interval at 0.15 lay below zero ([−10.53, −0.04] percentage points), whereas the interval at 0.45 spanned zero ([−23.92, +0.08] percentage points). Conditional MAE intervals included zero at 0.40 ([−0.018, +2.586] s), 0.45 ([−0.254, +2.882] s), and 0.70 ([−0.271, +10.304] s).
 
-For dynamic PhaseNet the four directions coincided at 0.10, 0.15 and 0.70. At 0.30, B minus A was +0.84 [−1.17, +2.71] percentage points for detection, −0.21 [−1.03, +0.46] for unconditional success and −6.71 [−16.38, −0.84] for conditional hit rate. The conditional MAE difference was +2.429 s [+1.446, +3.730]. At 0.60, B had a higher conditional hit rate (67.11% versus 66.52%). Only the conditional metrics use detections as their denominator. The fixed-grid pairing gains in Table S5.2 use forced picks, with $\Delta G$ of +0.405 s for static and −0.188 s for dynamic PhaseNet.
+For dynamic PhaseNet the four directions coincided at 0.10, 0.15, and 0.70. At 0.30, B minus A was +0.84 [−1.40, +2.63] percentage points for detection, −0.21 [−1.00, +0.42] for unconditional success, and −6.71 [−16.19, −0.34] for conditional hit rate. The conditional MAE difference was +2.429 s [+1.430, +3.694]. At 0.60, B had a higher conditional hit rate (67.11% versus 66.52%). Only the conditional metrics use detections as their denominator. The fixed-grid pairing gains in Table S5.2 use forced picks, with $\Delta G$ of +0.405 s for static and −0.188 s for dynamic PhaseNet.
 
 For static PhaseNet at 0.30 the interior contributed 9,305 windows. Here the conditional hit rates for A and B were 50.97% and 42.43%, and the conditional MAEs were 2.078 and 3.663 s. B had higher conditional hit rates at the leading edge (10.80% to 35.95%, 1,204 windows) and the trailing edge (26.07% to 50.48%, 1,131 windows).
 
@@ -723,7 +718,7 @@ For static PhaseNet at 0.30 the interior contributed 9,305 windows. Here the con
 
 At 0.80, static A detected four arrivals in two seeds, none within 0.5 s. Static B detected 28 in three seeds. Its unconditional success rate was 0.004%, its conditional hit rate 6.84% and the mean of its seed-specific hit rates 3.76%. Its conditional MAE was 9.944 s. Pooling the detected weights across active seeds instead gives 2.449 s for A and 9.311 s for B. At 0.90, A detected nothing and B detected two arrivals in one seed. Neither was within tolerance. The single active seed gave 17.433 s MAE.
 
-Dynamic A and B had five and seven detections at 0.80, distributed over all three seeds. Neither had a success within 0.5 s. Of 2,000 draws, 1,220 gave a paired conditional hit rate and 348 gave a paired conditional MAE. At 0.90 neither strategy detected an arrival. A dash denotes an undefined quantity. Zero denotes an observed rate of zero.
+Dynamic A and B had five and seven detections at 0.80, distributed over all three seeds. Neither had a success within 0.5 s. Of 10,000 draws, 6,263 gave a paired conditional hit rate and 1,828 gave a paired conditional MAE. At 0.90 neither strategy detected an arrival. A dash denotes an undefined quantity. Zero denotes an observed rate of zero.
 
 The original E5 decoder summary at 0.30 pooled errors and detected weights, $\sum_k A_k/\sum_k D_k$. For static A and B this gave 2.513 and 3.685 s; for dynamic A and B it gave 2.297 and 4.896 s. Table S5.5 gives each seed equal weight. The two calculations use the same picks (`BR_E5_threshold030_estimand_comparison.csv`).
 
@@ -787,7 +782,7 @@ For static PhaseNet, B had higher detection and unconditional success at all 14 
 | Dynamic (exact $D = 34.0\%$) | 34.00 / 34.00 | 8.66 / 7.57 | −1.09 [−2.44, +0.15] | 25.46 / 22.26 | 5.155 / 8.799 (+3.644) |
 | Dynamic (exact $D = 50.0\%$) | 50.00 / 50.00 | 10.08 / 8.73 | −1.35 [−2.53, −0.14] | 20.17 / 17.46 | 6.062 / 9.769 (+3.707) |
 
-*Note.* Entries are A / B. Detection and unconditional success use all eligible windows. Conditional hit rate uses the ratio of the two means. Conditional MAE gives equal weight to each of the three seed-specific means. In parts (a)–(b), counts sum the three seeds; parentheses give the number with at least one detection. Rates use event-equal weights. `BR_threshold_intervals.csv` gives the 2,000-draw limits (PCG64 seed 2026121606) for parts (a)–(b), and `br_14threshold_10k_crossed.csv` provides the corresponding unified 10,000-draw series. Part (c) summarizes discrete matched-detection threshold pairs (`br_matched_detection_pairs_10k.csv`) and exact quantile-matched operating levels (`br_matched_detection_continuous_10k.csv`) using the unified 10,000-draw fixed-base crossed schedule (PCG64 seed 2026121702); $\Delta$ denotes B minus A (pp = percentage points). A draw enters a contrast only when both arms supply all required denominators. At 0.70, 1,854 static and 1,821 dynamic draws of 2,000 supplied both conditional MAEs.
+*Note.* Entries are A / B. Detection and unconditional success use all eligible windows. Conditional hit rate uses the ratio of the two means. Conditional MAE gives equal weight to each of the three seed-specific means. In parts (a)–(b), counts sum the three seeds; parentheses give the number with at least one detection. Rates use event-equal weights. `br_14threshold_10k_crossed.csv` provides the unified 10,000-draw fixed-base crossed limits (PCG64 seed 2026121702) for parts (a)–(b). Part (c) summarizes discrete matched-detection threshold pairs (`br_matched_detection_pairs_10k.csv`) and exact quantile-matched operating levels (`br_matched_detection_continuous_10k.csv`) on the same 10,000-draw schedule; $\Delta$ denotes B minus A (pp = percentage points). A draw enters a contrast only when both arms supply all required denominators. At 0.70, 9,315 static and 9,172 dynamic draws of 10,000 supplied both conditional MAEs.
 
 ### Table S5.6 Static PhaseNet on CEED, PNSN and the two CRLBD panels
 
@@ -798,7 +793,7 @@ For static PhaseNet, B had higher detection and unconditional success at all 14 
 | `CRLBD_A` (7,979) | B 0.05–0.60 and 0.90; A 0.70–0.80 | A 0.05–0.45 and 0.70–0.80; B 0.50–0.60 and 0.90 | A 0.05–0.80 (−0.51 to −0.19 pp); B 0.90 | A 0.05–0.80 (+0.024 to +0.063 s); B 0.90 | +0.01 pp / −0.27 pp / +0.029 s |
 | `CRLBD_B` (7,979) | B 14/14 | B 14/14 | B 0.05–0.70 and 0.90; A 0.80 (−0.030 pp) | B 14/14 | +11.57 pp / +12.40 pp / −0.050 s |
 
-*Note.* Letters indicate the strategy with the higher rate or lower MAE. Differences use unrounded values; pp denotes percentage points. In both US datasets the 95% intervals for the high-threshold conditional changes favoring A included zero. The US detection and unconditional success intervals were positive at all 14 thresholds. The original threshold files use 10,000 crossed draws in CEED and PNSN (95%) and 5,000 paired earthquake draws in CRLBD (97.5%).
+*Note.* Letters indicate the strategy with the higher rate or lower MAE. Differences use unrounded values; pp denotes percentage points. In both US datasets the 95% intervals for the high-threshold conditional changes favoring A included zero. The US detection and unconditional success intervals were positive at all 14 thresholds. All five panels use the unified 10,000-draw fixed-base-weight crossed schedule (95% pointwise intervals; `e3_14threshold_nonbr_unified_10k.csv` and `br_14threshold_10k_crossed.csv`).
 
 ## 4. Training-design ablations and dynamic cropping diagnostics
 
@@ -828,7 +823,7 @@ The interaction $I$ is the expanded minus restricted change in the strategy cont
 
 In the unified single-session 40-epoch TCN suite (18 runs, 720 checkpoints; 10,000 canonical crossed draws across all five panels), full 40-epoch expanded validation changed all 18 epochs and preserved the Corinth Rift reversal across C, Z and CZ (`TCN_40ep_crossed_crlbd.csv`). The paired interaction $I$ moved from −0.653 s [−0.808, −0.511] to −0.642 s [−0.782, −0.518] for C (paired shift +0.011 s [−0.100, +0.110]; edge share 101.4%), from −0.472 s [−0.588, −0.364] to −0.298 s [−0.397, −0.209] for Z (+0.174 s [+0.078, +0.275]; edge share 100.6%) and from −0.592 s [−0.724, −0.469] to −0.350 s [−0.457, −0.255] for CZ (+0.242 s [+0.136, +0.341]; edge share 105.0%), mirroring the narrowing in both PhaseNet regimes. On the external grids (`TCN_40ep_panel_contrasts.csv`, `TCN_40ep_per_seed_contrasts.csv`), BR penalties widened for C (+1.409 to +2.208 s, shift +0.798 s [+0.554, +1.037]), Z (+1.527 to +1.842 s, +0.314 s [+0.044, +0.585]) and CZ (+1.693 to +2.901 s, +1.208 s [+0.817, +1.589]), while CZ and Z stayed negative on CEED (−0.383 s [−0.459, −0.308] and −0.247 s [−0.300, −0.196]) and PNSN (−0.262 s [−0.377, −0.167] and −0.117 s [−0.207, −0.039]), and C stayed negative on PNSN (−0.369 s [−0.508, −0.251]). Only near-boundary CEED C reversed sign, moving from −0.217 s [−0.293, −0.146] to +0.172 s [+0.096, +0.247] (paired shift +0.390 s [+0.322, +0.456]; per-seed shifts from −0.213, −0.160 and −0.279 s to +0.173, +0.300 and +0.044 s) as early-stopped A lowered CEED MAE from 1.947 to 1.589 s and the interior contribution (+0.418 s) outweighed the combined edge contribution (−0.246 s). Applying the legacy two-budget rule inside the same 18 trajectories missed all 18 full 40-epoch optima and shifted CEED C in the opposite direction to −0.394 s (`TCN_40ep_legacy_two_budget_comparison.csv`).
 
-For matched CZ, removing time changed the interaction from −0.604 s [−0.733, −0.482] to −0.440 s [−0.548, −0.338]. The difference was +0.164 s [+0.069, +0.258]. CZ, interior-augmented B (halved edge weight; archived key `CZ_match` / `CZ_matched_count`) gave −0.601 s [−0.740, −0.469], a shift of +0.003 s [−0.061, +0.055]. That arm simultaneously increased interior-crop records (77,053 to 95,921), updates per epoch (+19.7%) and halved edge-crop weights (Online Resource 2). Its restricted contrast was positive for two seeds and −0.677 ms for the third. In BR the conditional interior difference moved from +2.606 to +2.566 s (−0.040 s [−0.248, +0.192]; 2,000 crossed draws).
+For matched CZ, removing time changed the interaction from −0.604 s [−0.733, −0.482] to −0.440 s [−0.548, −0.338]. The difference was +0.164 s [+0.069, +0.258]. CZ, interior-augmented B (halved edge weight; archived key `CZ_match` / `CZ_matched_count`) gave −0.601 s [−0.740, −0.469], a shift of +0.003 s [−0.061, +0.055]. That arm simultaneously increased interior-crop records (77,053 to 95,921), updates per epoch (+19.7%) and halved edge-crop weights (Online Resource 2). Its restricted contrast was positive for two seeds and −0.677 ms for the third. In BR the conditional interior difference moved from +2.606 to +2.566 s (−0.040 s [−0.257, +0.174]; 10,000 crossed draws, `cz_match_br_interior_unified_10k.csv`).
 
 In CEED, PNSN and BR, respectively, the changes from the baseline to the matched full-feature fit were +0.123, −0.004 and −0.142 s for C and +0.032, +0.157 and +0.274 s for CZ (`session_contrasts.csv`). The largest difference between the displayed Table 3 entries is +0.275 s; the unrounded change is +0.274410 s.
 
@@ -858,12 +853,11 @@ In CEED, PNSN and BR, respectively, the changes from the baseline to the matched
 
 ## 6. Accompanying CSV table directory
 
-- `E1_oracle_constant_reference.csv`, `E1_AB_decomposition.csv`, `E1_position_distribution.csv`, `E1_position_prior_bootstrap.csv` and `phasenet_gap_closures.json`: constants, positions and pairing gains.
-- `BR_static_dynamic_14threshold_main.csv`, `BR_static_dynamic_14threshold_per_seed.csv`, `BR_static_dynamic_14threshold_summary.csv`, `BR_threshold_intervals.csv` and `br_14threshold_10k_crossed.csv`: whole-grid estimates, per-seed estimates, segment estimates, paired 2,000-draw and unified 10,000-draw limits and valid counts.
+- `E1_oracle_constant_reference.csv`, `E1_AB_decomposition.csv`, `E1_position_distribution.csv`, `br_marginal_geometry_10k.csv`, `table_s5_3_unified_10k.csv`, and `phasenet_gap_closures.json`: constants, positions, pairing gains, and unified 10,000-draw marginal-geometry intervals (Tables S5.2–S5.3).
+- `BR_static_dynamic_14threshold_main.csv`, `BR_static_dynamic_14threshold_per_seed.csv`, `BR_static_dynamic_14threshold_summary.csv`, `br_14threshold_10k_crossed.csv`, and `e3_14threshold_nonbr_unified_10k.csv`: whole-grid, per-seed, and segment estimates with unified 10,000-draw fixed-base crossed limits across all five panels.
 - `br_matched_detection_pairs_10k.csv`, `br_matched_detection_pairs_per_seed.csv` and `br_matched_detection_continuous_10k.csv`: discrete matched-detection threshold pairs (pooled and per-seed) and continuous 18-level quantile-matched operating curves on BR fixed windows (10,000 fixed-base crossed draws).
 - `E3_multithreshold_summary.csv` and `E3_multithreshold_bootstrap.csv`: static PhaseNet on five panels. `E5_static_dynamic_interactions.csv` and `E5_bootstrap_results.csv` retain the original decoder and pooled-ratio results. Table S5.5 uses the equal-seed conditional MAE.
-- `unified_e8_ablation_10k.csv`, `E8_same_platform_ablation.csv`, `E8_ablation_bootstrap.csv`, `session_contrasts.csv`, `expanded_validation_selection.csv`, `TCN_40ep_panel_contrasts.csv`, `TCN_40ep_crossed_crlbd.csv`, `TCN_40ep_per_seed_contrasts.csv` and `TCN_40ep_legacy_two_budget_comparison.csv`: unified 10,000-draw matched C comparisons, historical limits, session differences, legacy two-budget TCN selection and full 40-epoch symmetric TCN expanded-validation contrasts, crossed interactions, per-seed breakdowns and two-budget diagnostics. See Online Resource 3 for the 95% crossed CRLBD limits.
-
+- `unified_e8_ablation_10k.csv`, `cz_match_br_interior_unified_10k.csv`, `E8_same_platform_ablation.csv`, `session_contrasts.csv`, `expanded_validation_selection.csv`, `TCN_40ep_panel_contrasts.csv`, `TCN_40ep_crossed_crlbd.csv`, `TCN_40ep_per_seed_contrasts.csv` and `TCN_40ep_legacy_two_budget_comparison.csv`: unified 10,000-draw matched C comparisons, historical limits, session differences, legacy two-budget TCN selection and full 40-epoch symmetric TCN expanded-validation contrasts, crossed interactions, per-seed breakdowns and two-budget diagnostics. See Online Resource 3 for the 95% crossed CRLBD limits.
 
 ---
 
@@ -876,7 +870,7 @@ In CEED, PNSN and BR, respectively, the changes from the baseline to the matched
 
 ![Fig. S2](figures/FigS2.png)
 
-**Fig. S2** Repeated picks for 40-epoch CZ. **(a)** MAE on 37,715 BR windows at 19 target positions. Bars show 95% pointwise crossed intervals (2,000 draws). **(b)** Mean signed error, pick minus reference, at each position. Targets are equally spaced on the plot. **(c)** Mean absolute drift for pairs 15 s apart in CEED (70,562 pairs, 10,000 draws) and BR (5,792 pairs, 2,000 draws). Bars show 95% pointwise crossed intervals.
+**Fig. S2** Repeated picks for 40-epoch CZ. **(a)** MAE on 37,715 BR windows at 19 target positions. Bars show 95% pointwise crossed intervals (10,000 draws). **(b)** Mean signed error, pick minus reference, at each position. Targets are equally spaced on the plot. **(c)** Mean absolute drift for pairs 15 s apart in CEED (70,562 pairs, 10,000 draws) and BR (5,792 pairs, 10,000 draws). Bars show 95% pointwise crossed intervals.
 
 ![Fig. S3](figures/FigS3.png)
 

@@ -1,0 +1,251 @@
+{
+  "schema": "crlbd-official-test-consistency-verification/1.0",
+  "overall_status": "PASS",
+  "checks": [
+    {
+      "check": "zero_nans_and_complete_grid",
+      "status": "PASS",
+      "rows": 140,
+      "nans": 0
+    },
+    {
+      "check": "additive_decomposition_lt_1e-9",
+      "status": "PASS",
+      "max_point_residual_s": 3.3306690738754696e-16,
+      "max_indraw_residual_s": 1.3322676295501878e-15
+    },
+    {
+      "check": "weighted_sum_matches_window_predictions",
+      "status": "PASS",
+      "max_abs_diff_s": 2.220446049250313e-16
+    },
+    {
+      "check": "phasenet_full_vs_restricted_delta_recorded",
+      "status": "PASS"
+    },
+    {
+      "check": "bootstrap_grouped_vs_row_exactness",
+      "status": "PASS",
+      "max_abs_diff_s": 1.4432899320127035e-15
+    }
+  ],
+  "phasenet_decoder_sensitivity": {
+    "all": {
+      "PhaseNet_static": {
+        "Delta_R_diff_s": {
+          "estimate": 0.00034442523126107516,
+          "ci_low": -3.606721333879008e-06,
+          "ci_high": 0.0014793348837101629,
+          "boot_mean": 0.00034607771722070375,
+          "boot_sd": 0.000433541891147048,
+          "prop_lt_0": 0.167,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "Delta_E_diff_s": {
+          "estimate": -0.0012946287767242048,
+          "ci_low": -0.003224566442036332,
+          "ci_high": 2.112438809764438e-05,
+          "boot_mean": -0.0012852732745229902,
+          "boot_sd": 0.0008383789515635409,
+          "prop_lt_0": 0.9728,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "I_all_diff_s": {
+          "estimate": -0.0016390540079852522,
+          "ci_low": -0.003773039734970213,
+          "ci_high": -0.0001662508290662862,
+          "boot_mean": -0.0016313509917436945,
+          "boot_sd": 0.0009287630987869083,
+          "prop_lt_0": 0.9882,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        }
+      },
+      "PhaseNet_dynamic": {
+        "Delta_R_diff_s": {
+          "estimate": 1.7186801447299782e-06,
+          "ci_low": -0.0003811894104227314,
+          "ci_high": 0.0003055448965425435,
+          "boot_mean": 6.2118345033004425e-06,
+          "boot_sd": 0.00016338264328123153,
+          "prop_lt_0": 0.3055,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "Delta_E_diff_s": {
+          "estimate": -0.00025776383022030336,
+          "ci_low": -0.0032911104876410966,
+          "ci_high": 0.0025710420355546408,
+          "boot_mean": -0.00029607509618359177,
+          "boot_sd": 0.0014402944972237888,
+          "prop_lt_0": 0.5846,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "I_all_diff_s": {
+          "estimate": -0.0002594825103650056,
+          "ci_low": -0.0033114002255175885,
+          "ci_high": 0.002572799907419611,
+          "boot_mean": -0.00030228693068689195,
+          "boot_sd": 0.001451924465248838,
+          "prop_lt_0": 0.5864,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        }
+      }
+    },
+    "seen_stations": {
+      "PhaseNet_static": {
+        "Delta_R_diff_s": {
+          "estimate": 0.0003027637140424616,
+          "ci_low": 0.0,
+          "ci_high": 0.0016391725278480894,
+          "boot_mean": 0.0003009379467748871,
+          "boot_sd": 0.0005065551597357665,
+          "prop_lt_0": 0.0,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "Delta_E_diff_s": {
+          "estimate": -0.0008975596985263956,
+          "ci_low": -0.002993129239194969,
+          "ci_high": 0.0003877140544064195,
+          "boot_mean": -0.0008952287366921475,
+          "boot_sd": 0.0008652628289088539,
+          "prop_lt_0": 0.8841,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "I_all_diff_s": {
+          "estimate": -0.0012003234125689266,
+          "ci_low": -0.003532001732319195,
+          "ci_high": 0.00028964612376857895,
+          "boot_mean": -0.0011961666834670343,
+          "boot_sd": 0.0009919295332802079,
+          "prop_lt_0": 0.9232,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        }
+      },
+      "PhaseNet_dynamic": {
+        "Delta_R_diff_s": {
+          "estimate": 0.00012076338224766003,
+          "ci_low": 5.631139033636032e-07,
+          "ci_high": 0.000565325814752039,
+          "boot_mean": 0.00012964394061651082,
+          "boot_sd": 0.00015721796491131618,
+          "prop_lt_0": 0.0,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "Delta_E_diff_s": {
+          "estimate": 0.0008608051366590375,
+          "ci_low": -0.0023659116761970854,
+          "ci_high": 0.004451021153538495,
+          "boot_mean": 0.0008076387134921933,
+          "boot_sd": 0.0016787599050636594,
+          "prop_lt_0": 0.3088,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "I_all_diff_s": {
+          "estimate": 0.0007400417544113358,
+          "ci_low": -0.0025094284102782694,
+          "ci_high": 0.004311241590426128,
+          "boot_mean": 0.0006779947728756833,
+          "boot_sd": 0.0016852169729752715,
+          "prop_lt_0": 0.338,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        }
+      }
+    },
+    "unseen_stations": {
+      "PhaseNet_static": {
+        "Delta_R_diff_s": {
+          "estimate": 0.00025648052986182446,
+          "ci_low": -1.0483792581485878e-05,
+          "ci_high": 0.0019021249129131236,
+          "boot_mean": 0.0002918365289754607,
+          "boot_sd": 0.0005744192148935517,
+          "prop_lt_0": 0.3355,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "Delta_E_diff_s": {
+          "estimate": -0.002156446040858462,
+          "ci_low": -0.006405892310499489,
+          "ci_high": 0.00026396725217796415,
+          "boot_mean": -0.002037195544784104,
+          "boot_sd": 0.0017887111149629692,
+          "prop_lt_0": 0.9166,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "I_all_diff_s": {
+          "estimate": -0.0024129265707203418,
+          "ci_low": -0.006780404311806842,
+          "ci_high": 8.868167683030702e-05,
+          "boot_mean": -0.0023290320737595644,
+          "boot_sd": 0.001847016054333234,
+          "prop_lt_0": 0.9459,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        }
+      },
+      "PhaseNet_dynamic": {
+        "Delta_R_diff_s": {
+          "estimate": -0.0002134863537741269,
+          "ci_low": -0.0014601146600268578,
+          "ci_high": 1.977431628446754e-06,
+          "boot_mean": -0.00024162258122972587,
+          "boot_sd": 0.0005014641930914266,
+          "prop_lt_0": 0.3962,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "Delta_E_diff_s": {
+          "estimate": -0.0031083266719957314,
+          "ci_low": -0.010932987037297568,
+          "ci_high": 0.000303373449975946,
+          "boot_mean": -0.003107135045703256,
+          "boot_sd": 0.0031056990358275874,
+          "prop_lt_0": 0.8752,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        },
+        "I_all_diff_s": {
+          "estimate": -0.0028948403182216254,
+          "ci_low": -0.010745711179833625,
+          "ci_high": 0.0010504070112276089,
+          "boot_mean": -0.00286551246447353,
+          "boot_sd": 0.0031628525922937412,
+          "prop_lt_0": 0.842,
+          "draws": 10000,
+          "valid_draws": 10000,
+          "nonestimable_draws": 0
+        }
+      }
+    }
+  },
+  "elapsed_s": 55.74
+}

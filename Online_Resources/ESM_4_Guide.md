@@ -93,7 +93,7 @@ We sorted absolute errors and took the first values at cumulative weights 0.50 a
 
 ## 4. BR 19-position dense shifts and overlapping-window consistency
 
-We recropped 1,986 BR records at 19 targets (37,715 windows, 961 earthquakes). For CZ, at 1 and 2 s the MAE rose from 13.997 to 18.207 s, a conditional difference of +4.210 s [+1.539, +6.612]. At interior targets (3–26.5 s) it rose from 6.844 to 9.239 s, a difference of +2.395 s [+1.692, +3.134]. At trailing targets (27–29.5 s) it fell from 8.051 to 4.386 s, a difference of −3.665 s [−5.283, −1.585]. Intervals use the original 2,000 crossed draws.
+We recropped 1,986 BR records at 19 targets (37,715 windows, 961 earthquakes). For CZ, at 1 and 2 s the MAE rose from 13.997 to 18.207 s, a conditional difference of +4.210 s [+1.529, +6.611]. At interior targets (3–26.5 s) it rose from 6.844 to 9.239 s, a difference of +2.395 s [+1.674, +3.115]. At trailing targets (27–29.5 s) it fell from 8.051 to 4.386 s, a difference of −3.665 s [−5.239, −1.517]. Intervals use the unified 10,000 crossed draws (`br_dense_groups_10k.csv`).
 
 Conventional C repeats this profile (`+1.622`, `+2.071`, and `-3.646 s`). Mean signed errors for Strategy B (`CZ40`) show late-window pull. Bias reaches `+18.990 s` at 1.0 s (mean pick `19.990 s`) and `-4.429 s` at 29.5 s (mean pick `25.071 s`). At 20.0 s, signed bias is `-0.188 s` despite `5.898 s` MAE.
 
@@ -107,14 +107,14 @@ For the models in Table S4.3, the average drift fell under B in CEED and rose in
 | CEED 15 s (70,562 / 19,073) | C (40 epochs) | 3.122 | 2.703 | −0.420 [−0.554, −0.327] |
 | CEED 15 s (70,562 / 19,073) | Static PhaseNet | 2.627 | 1.391 | −1.236 [−1.377, −1.146] |
 | CEED 15 s (70,562 / 19,073) | Dynamic PhaseNet | 2.249 | 1.264 | −0.986 [−1.132, −0.888] |
-| BR 15 s (5,792 / 1,292) | CZ (40 epochs) | 11.448 | 12.920 | +1.472 [+0.775, +2.123] |
-| BR 15 s (5,792 / 1,292) | C (40 epochs) | 10.038 | 11.812 | +1.774 [+1.217, +2.375] |
-| BR 15 s (5,792 / 1,292) | Static PhaseNet | 12.716 | 13.056 | +0.340 [−0.040, +0.746] |
-| BR 15 s (5,792 / 1,292) | Dynamic PhaseNet | 12.827 | 13.797 | +0.971 [+0.417, +1.599] |
-| BR dense (35,729 / 961) | Static PhaseNet | 9.436 | 9.578 | +0.142 [−0.209, +0.501] |
-| BR dense (35,729 / 961) | Dynamic PhaseNet | 9.186 | 10.004 | +0.818 [+0.549, +1.119] |
+| BR 15 s (5,792 / 1,292) | CZ (40 epochs) | 11.448 | 12.920 | +1.472 [+0.825, +2.133] |
+| BR 15 s (5,792 / 1,292) | C (40 epochs) | 10.038 | 11.812 | +1.774 [+1.210, +2.362] |
+| BR 15 s (5,792 / 1,292) | Static PhaseNet | 12.716 | 13.056 | +0.340 [−0.041, +0.734] |
+| BR 15 s (5,792 / 1,292) | Dynamic PhaseNet | 12.827 | 13.797 | +0.971 [+0.396, +1.621] |
+| BR dense (35,729 / 961) | Static PhaseNet | 9.436 | 9.578 | +0.142 [−0.204, +0.498] |
+| BR dense (35,729 / 961) | Dynamic PhaseNet | 9.186 | 10.004 | +0.818 [+0.562, +1.109] |
 
-*Note.* Limits are pointwise 95% crossed intervals (10,000 draws for CEED; 2,000 for BR). PhaseNet uses samples 7–2,993. CEED CZ uses renormalized weights for the complete pairs. Rebuilding event weights on the paired sample changes the contrast by −0.616 ms.
+*Note.* Limits are pointwise 95% crossed intervals (10,000 draws across all panels; `br_overlapping_pairs_10k.csv`). PhaseNet uses samples 7–2,993. CEED CZ uses renormalized weights for the complete pairs. Rebuilding event weights on the paired sample changes the contrast by −0.616 ms.
 
 ## 5. Thirteen-station BR LOSO stability, individual stations, and `BR.ITTB` omission
 
@@ -159,7 +159,7 @@ The individual-station estimates use equal weights for earthquakes at a site and
 ## 6. Supplementary figure descriptions
 
 - **Fig. S1** compares nine BR interior groups for 40-epoch CZ (10,000 crossed draws).
-- **Fig. S2** shows 40-epoch CZ timing and drift. Panel a uses 2,000 BR draws. Panel b gives signed means. Panel c compares the 15 s pairs in CEED and BR. Table S4.3 adds PhaseNet.
+- **Fig. S2** shows 40-epoch CZ timing and drift. Panel a uses 10,000 BR draws. Panel b gives signed means. Panel c compares the 15 s pairs in CEED and BR (10,000 draws each). Table S4.3 adds PhaseNet.
 
 ## 7. Accompanying CSV table directory
 
@@ -179,4 +179,4 @@ Accompanying UTF-8 files archive all external benchmarks, reweighting tables, an
 
 ![Fig. S2](figures/FigS2.png)
 
-**Fig. S2** Repeated picks for 40-epoch CZ. **(a)** MAE on 37,715 BR windows at 19 target positions. Bars show 95% pointwise crossed intervals (2,000 draws). **(b)** Mean signed error, pick minus reference, at each position. Targets are equally spaced on the plot. **(c)** Mean absolute drift for pairs 15 s apart in CEED (70,562 pairs, 10,000 draws) and BR (5,792 pairs, 2,000 draws). Bars show 95% pointwise crossed intervals.
+**Fig. S2** Repeated picks for 40-epoch CZ. **(a)** MAE on 37,715 BR windows at 19 target positions. Bars show 95% pointwise crossed intervals (10,000 draws). **(b)** Mean signed error, pick minus reference, at each position. Targets are equally spaced on the plot. **(c)** Mean absolute drift for pairs 15 s apart in CEED (70,562 pairs, 10,000 draws) and BR (5,792 pairs, 10,000 draws). Bars show 95% pointwise crossed intervals.
